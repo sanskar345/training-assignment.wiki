@@ -31,3 +31,18 @@ command - git config --global core.editor "atom --wait"
 
 command - git config --global merge.tool kdiff3
 
+## Aliases (Creating them) using gitConfig
+
+You may be familiar with the concept of aliases from your operating system command-line; if not, they're custom shortcuts that define which command will expand to longer or combined commands. Aliases save you the time and energy cost of typing frequently used commands. Git provides its own alias system. A common use case for Git aliases is shortening the commit command. Git aliases are stored in Git configuration files. This means you can use the git config command to configure aliases.
+
+> Examples - 
+command - git config --global alias.ci commit
+
+This example creates a ci alias for the git commit command. You can then invoke git commit by executing git ci. Aliases can also reference other aliases to create powerful combos.
+
+command - git config --global alias.amend ci --amend
+
+This example creates an alias amend which composes the ci alias into a new alias that uses --amend flag.
+
+## Summary
+
