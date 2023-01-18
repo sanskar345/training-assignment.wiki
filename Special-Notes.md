@@ -87,3 +87,153 @@ That command does the same thing as the previous one, but the target directory i
 
 ![](https://git-scm.com/book/en/v2/images/lifecycle.png)
 
+### Checking the Status of Your Files
+
+The main tool you use to determine which files are in which state is the git status command.
+
+$ git status
+
+## Tracking New Files
+
+In order to begin tracking a new file, you use the command git add. To begin tracking the README file, you can run this:
+
+$ git add README
+If you run your status command again, you can see that your README file is now tracked and staged to be committed:
+
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+
+    new file:   README
+
+
+You can tell that it’s staged because it’s under the “Changes to be committed” heading. If you commit at this point, the version of the file at the time you ran git add is what will be in the subsequent historical snapshot. You may recall that when you ran git init earlier, you then ran git add <files> — that was to begin tracking files in your directory. The git add command takes a path name for either a file or a directory; if it’s a directory, the command adds all the files in that directory recursively.
+
+## Staging Modified Files
+
+git command for staging -- Staging Modified Files - git add
+
+## Short Status
+
+While the git status output is pretty comprehensive, it’s also quite wordy. Git also has a short status flag so you can see your changes in a more compact way. If you run git status -s or git status --short you get a far more simplified output from the command:
+
+$ git status -s
+ M README
+MM Rakefile
+A  lib/git.rb
+M  lib/simplegit.rb
+?? LICENSE.txt
+
+New files that aren’t tracked have a ?? next to them, new files that have been added to the staging area have an A, modified files have an M and so on. There are two columns to the output — the left-hand column indicates the status of the staging area and the right-hand column indicates the status of the working tree. So for example in that output, the README file is modified in the working directory but not yet staged, while the lib/simplegit.rb file is modified and staged. The Rakefile was modified, staged and then modified again, so there are changes to it that are both staged and unstaged.
+
+
+## Ignoring Files
+
+Often, you’ll have a class of files that you don’t want Git to automatically add or even show you as being untracked. These are generally automatically generated files such as log files or files produced by your build system. In such cases, you can create a file listing patterns to match them named .gitignore. Here is an example .gitignore file:
+
+$ cat .gitignore
+*.[oa]
+*~
+The first line tells Git to ignore any files ending in “.o” or “.a” — object and archive files that may be the product of building your code. The second line tells Git to ignore all files whose names end with a tilde (~), which is used by many text editors such as Emacs to mark temporary files. You may also include a log, tmp, or pid directory; automatically generated documentation; and so on. Setting up a .gitignore file for your new repository before you get going is generally a good idea so you don’t accidentally commit files that you really don’t want in your Git repository.
+
+The rules for the patterns you can put in the .gitignore file are as follows:
+
+Blank lines or lines starting with # are ignored.
+
+Standard glob patterns work, and will be applied recursively throughout the entire working tree.
+
+You can start patterns with a forward slash (/) to avoid recursivity.
+
+You can end patterns with a forward slash (/) to specify a directory.
+
+You can negate a pattern by starting it with an exclamation point (!).
+
+Glob patterns are like simplified regular expressions that shells use. An asterisk (*) matches zero or more characters; [abc] matches any character inside the brackets (in this case a, b, or c); a question mark (?) matches a single character; and brackets enclosing characters separated by a hyphen ([0-9]) matches any character between them (in this case 0 through 9). You can also use two asterisks to match nested directories; a/**/z would match a/z, a/b/z, a/b/c/z, and so on.
+
+Here is another example .gitignore file:
+
+# ignore all .a files
+*.a
+
+# but do track lib.a, even though you're ignoring .a files above
+!lib.a
+
+# only ignore the TODO file in the current directory, not subdir/TODO
+/TODO
+
+# ignore all files in any directory named build
+build/
+
+# ignore doc/notes.txt, but not doc/server/arch.txt
+doc/*.txt
+
+# ignore all .pdf files in the doc/ directory and any of its subdirectories
+doc/**/*.pdf
+
+## Viewing Your Staged and Unstaged Changes
+If the git status command is too vague for you — you want to know exactly what you changed, not just which files were changed — you can use the git diff command.
+
+## Committing Your Changes
+Now that your staging area is set up the way you want it, you can commit your changes. Remember that anything that is still unstaged — any files you have created or modified that you haven’t run git add on since you edited them — won’t go into this commit. They will stay as modified files on your disk. In this case, let’s say that the last time you ran git status, you saw that everything was staged, so you’re ready to commit your changes. The simplest way to commit is to type git commit:
+
+$ git commit
+$ git commit -m "Story 182: fix benchmarks for speed"
+
+## Removing Files
+To remove a file from Git, you have to remove it from your tracked files (more accurately, remove it from your staging area) and then commit. The git rm command does that, and also removes the file from your working directory so you don’t see it as an untracked file the next time around.
+
+Another useful thing you may want to do is to keep the file in your working tree but remove it from your staging area. In other words, you may want to keep the file on your hard drive but not have Git track it anymore. This is particularly useful if you forgot to add something to your .gitignore file and accidentally staged it, like a large log file or a bunch of .a compiled files. To do this, use the --cached option:
+
+$ git rm --cached README
+You can pass files, directories, and file-glob patterns to the git rm command. That means you can do things such as:
+
+$ git rm log/\*.log
+Note the backslash (\) in front of the *. This is necessary because Git does its own filename expansion in addition to your shell’s filename expansion. This command removes all files that have the .log extension in the log/ directory. Or, you can do something like this:
+
+$ git rm \*~
+This command removes all files whose names end with a ~.
+
+## Moving Files
+Unlike many other VCSs, Git doesn’t explicitly track file movement. If you rename a file in Git, no metadata is stored in Git that tells it you renamed the file. However, Git is pretty smart about figuring that out after the fact — we’ll deal with detecting file movement a bit later.
+
+Thus it’s a bit confusing that Git has a mv command. If you want to rename a file in Git, you can run something like:
+
+$ git mv file_from file_to
+and it works fine. In fact, if you run something like this and look at the status, you’ll see that Git considers it a renamed file:
+
+$ git mv README.md README
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+    renamed:    README.md -> README
+
+## Viewing the Commit History
+After you have created several commits, or if you have cloned a repository with an existing commit history, you’ll probably want to look back to see what has happened. The most basic and powerful tool to do this is the git log command.
+
+<html>
+<body>
+<!--StartFragment-->
+
+Option | Description
+-- | --
+-p | Show the patch introduced with each commit.
+--stat | Show statistics for files modified in each commit.
+--shortstat | Display only the changed/insertions/deletions line from the --stat command.
+--name-only | Show the list of files modified after the commit information.
+--name-status | Show the list of files affected with added/modified/deleted information as well.
+--abbrev-commit | Show only the first few characters of the SHA-1 checksum instead of all 40.
+--relative-date | Display the date in a relative format (for example, “2 weeks ago”) instead of using the full date format.
+--graph | Display an ASCII graph of the branch and merge history beside the log output.
+--pretty | Show commits in an alternate format. Option values include oneline, short, full, fuller, and format (where you specify your own format).
+--oneline | Shorthand for --pretty=oneline --abbrev-commit used together.
+
+<!--EndFragment-->
+</body>
+</html>
+
+
