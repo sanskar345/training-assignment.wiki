@@ -569,7 +569,7 @@ With the rebase command, you can take all the changes that were committed on one
 
 ## Reset and Revert
 
-# git reset
+### git reset
 
 * git reset is used when we want to unstage a file and bring our changes back to the working directory. git reset can also be used to remove commits from the local repository.
 
@@ -586,7 +586,7 @@ With the rebase command, you can take all the changes that were committed on one
 > We cannot remove a specific commit with the help of git reset , for ex : we cannot say that we want to remove the second commit or the third commit , we can only remove latest commit or latest 2 commits … latest N commits.(HEAD~n) [n here means n recent commits that needs to be deleted].
 
 
-# git revert
+### git revert
 
 * git revert is used to remove the commits from the remote repository. Since now our changes are in the working directory, let’s add those changes to the staging area and commit them.
 
@@ -612,6 +612,68 @@ Can be used to manipulate commits or files. | Can be used to manipulate commits 
 </figure><!--EndFragment-->
 </body>
 </html>
+
+## Cherry Pick
+
+* git cherry-pick is a powerful command that enables arbitrary Git commits to be picked by reference and appended to the current working HEAD. Cherry picking is the act of picking a commit from a branch and applying it to another. git cherry-pick can be useful for undoing changes. For example, say a commit is accidently made to the wrong branch. You can switch to the correct branch and cherry-pick the commit to where it should belong.
+
+### How to use git cherry pick
+To demonstrate how to use git cherry-pick let us assume we have a repository with the following branch state:
+
+    a - b - c - d   Main
+         \
+           e - f - g Feature
+git cherry-pick usage is straight forward and can be executed like:
+
+git cherry-pick commitSha
+
+In this example commitSha is a commit reference. You can find a commit reference by using git log. In this example we have constructed lets say we wanted to use commit `f` in main. First we ensure that we are working on the main branch.
+
+git checkout main
+
+Then we execute the cherry-pick with the following command:
+
+git cherry-pick f
+
+Once executed our Git history will look like:
+
+    a - b - c - d - f   Main
+         \
+           e - f - g Feature
+The f commit has been successfully picked into the main branch
+
+## Merge conflicts
+
+* Merging and conflicts are a common part of the Git experience. Conflicts in other version control tools like SVN can be costly and time-consuming. Git makes merging super easy. Most of the time, Git will figure out how to automatically integrate new changes.
+
+* Conflicts generally arise when two people have changed the same lines in a file, or if one developer deleted a file while another developer was modifying it. In these cases, Git cannot automatically determine what is correct. Conflicts only affect the developer conducting the merge, the rest of the team is unaware of the conflict. Git will mark the file as being conflicted and halt the merging process. It is then the developers' responsibility to resolve the conflict.
+
+### Git commands that can help resolve merge conflicts
+* General tools
+git status
+The status command is in frequent use when a working with Git and during a merge it will help identify conflicted files.
+
+git log --merge
+Passing the --merge argument to the git log command will produce a log with a list of commits that conflict between the merging branches.
+
+git diff
+diff helps find differences between states of a repository/files. This is useful in predicting and preventing merge conflicts.
+
+* Tools for when git fails to start a merge
+git checkout
+checkout can be used for undoing changes to files, or for changing branches
+
+git reset --mixed
+reset can be used to undo changes to the working directory and staging area.
+
+* Tools for when git conflicts arise during a merge
+git merge --abort
+Executing git merge with the --abort option will exit from the merge process and return the branch to the state before the merge began.
+
+git reset
+Git reset can be used during a merge conflict to reset conflicted files to a know good state
+
+## Stashing
 
 
 
