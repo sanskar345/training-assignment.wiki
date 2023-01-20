@@ -685,6 +685,24 @@ Git reset can be used during a merge conflict to reset conflicted files to a kno
 
 * Cleaning up your stash -- If you decide you no longer need a particular stash, you can delete it with git stash drop.
 
+## Git Remote
+
+* The git remote command lets you create, view, and delete connections to other repositories. Remote connections are more like bookmarks rather than direct links into other repositories. Instead of providing real-time access to another repository, they serve as convenient names that can be used to reference a not-so-convenient URL
+
+* The git remote command is one piece of the broader system which is responsible for syncing changes. Records registered through the git remote command are used in conjunction with the git fetch, git push, and git pull commands. These commands all have their own syncing responsibilities which can be explored on the corresponding links.
+
+* Viewing git remote configurations - git remote 
+* List the remote connections you have to other repositories -- git remote -v
+
+Creating and modifying git remote configurations -- 
+
+* git remote add <name> <url>
+
+* git remote rm <name>
+
+* git remote rename <old-name> <new-name>
+
+
 
 
 
