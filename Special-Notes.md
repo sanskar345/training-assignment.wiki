@@ -567,3 +567,53 @@ Caution | Do not rename branches that are still in use by other collaborators. D
 
 With the rebase command, you can take all the changes that were committed on one branch and replay them on a different branch.
 
+## Reset and Revert
+
+# git reset
+
+* git reset is used when we want to unstage a file and bring our changes back to the working directory. git reset can also be used to remove commits from the local repository.
+
+ command - git reset HEAD <filename>
+
+* 1. git reset –soft HEAD~1 – This command will remove the commit but would not unstage a file. Our changes still would be in the staging area.
+* 1. git reset –mixed HEAD~1 or git reset HEAD~1 – This is the default command that we have used in the above example which removes the commit as well as unstages the file and our changes are stored in the working directory.
+* 1. git reset –hard HEAD~1 – This command removes the commit as well as the changes from your working directory. This command can also be called destructive command as we would not be able to get back the changes so be careful while using this command.
+
+### Points to keep in mind while using git reset command –
+
+> If our commits are not published to remote repository , then we can use git reset.
+> Use git reset only for removing commits that are present in our local directory and not in remote directory.
+> We cannot remove a specific commit with the help of git reset , for ex : we cannot say that we want to remove the second commit or the third commit , we can only remove latest commit or latest 2 commits … latest N commits.(HEAD~n) [n here means n recent commits that needs to be deleted].
+
+
+# git revert
+
+* git revert is used to remove the commits from the remote repository. Since now our changes are in the working directory, let’s add those changes to the staging area and commit them.
+
+command - git revert <commit id of the commit that needs to be removed>
+
+Points to keep in mind – 
+
+* Using git revert we can undo any commit , not like git reset where we could just remove “n” recent commits.
+
+
+<html>
+<body>
+<!--StartFragment--><h3 style="box-sizing: border-box; margin: 24px 0px; padding: 0px; border: 0px; font-size: 18.72px; vertical-align: baseline; clear: both; word-break: break-word; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: center;">Difference Table</h3><figure class="table" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; display: block; text-align: justify; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+git checkout | git reset | git revert
+-- | -- | --
+Discards the changes in the working repository. | Unstages a file and bring our changes back to the working directory. | Removes the commits from the remote repository.
+Used in the local repository. | Used in local repository. | Used in the remote repository.
+Does not make any changes to the commit history. | Alters the existing commit history, | Adds a new commit to the existing commit history.
+Moves HEAD pointer to a specific commit. | Discards the uncommitted changes. | Rollbacks the changes which we have committed.
+Can be used to manipulate commits or files. | Can be used to manipulate commits or files. | Does not manipulate your commits or files.
+
+</figure><!--EndFragment-->
+</body>
+</html>
+
+
+
+
+
