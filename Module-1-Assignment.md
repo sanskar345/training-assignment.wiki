@@ -32,14 +32,7 @@ John Doe
 
 If you ever need help while using Git, there are three equivalent ways to get the comprehensive manual page (manpage) help for any of the Git commands:
 
-$ git help <verb>
-$ git <verb> --help
-$ man git-<verb>
-For example, you can get the manpage help for the git config command by running this:
-
 $ git help config
-
-n addition, if you don’t need the full-blown manpage help, but just need a quick refresher on the available options for a Git command, you can ask for the more concise “help” output with the -h option, as in:
 
 $ git add -h
 
