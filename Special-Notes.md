@@ -702,10 +702,65 @@ Creating and modifying git remote configurations --
 
 * git remote rename <old-name> <new-name>
 
+## Pull & Push
+
+### git pull
+
+* The git pull command is used to fetch and download content from a remote repository and immediately update the local repository to match that content. Merging remote upstream changes into your local repository is a common task in Git-based collaboration work flows. The git pull command is actually a combination of two other commands, git fetch followed by git merge. In the first stage of operation git pull will execute a git fetch scoped to the local branch that HEAD is pointed at. Once the content is downloaded, git pull will enter a merge workflow. A new merge commit will be-created and HEAD updated to point at the new commit.
+
+git pull <remote> 
+
+### git push
+
+* The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. It's the counterpart to git fetch, but whereas fetching imports commits to local branches, pushing exports commits to remote branches. Remote branches are configured using the git remote command. Pushing has the potential to overwrite changes, caution should be taken when pushing.
+
+### Git push usage
+* git push <remote> <branch>
+* Push the specified branch to , along with all of the necessary commits and internal objects. This creates a local branch in the destination repository. To prevent you from overwriting commits, Git won’t let you push when it results in a non-fast-forward merge in the destination repository.
+
+* git push <remote> --force
+Same as the above command, but force the push even if it results in a non-fast-forward merge. Do not use the --force flag unless you’re absolutely sure you know what you’re doing.
+
+* git push <remote> --all
+Push all of your local branches to the specified remote.
+
+* git push <remote> --tags
+Tags are not automatically pushed when you push a branch or use the --all option. The --tags flag sends all of your local tags to the remote repository.
+
+## GitHub & GitLab
+
+### GitLab
+
+GitLab is a repository hosting manager tool that is developed by GitLab Inc and is used for the software development process. It provides a variety of management by which we can streamline our collaborative workflow for completing the software development lifecycle. It also allows us to import the repository from Google Code, Bitbucket, etc. 
+Following are some features of GitLab: 
+
+* Open-source community edition repository management platform.
+* Easy Maintaining of a repository on a server.
+* Offers tools like Group Milestones, Time Tracking and Issue Tracker, etc. for effective development.
+* More Spontaneous User interface and authentication features.
+* User Permission and Branch protection are enhanced.
+
+### GitHub
+
+GitHub is a repository hosting service tool that features collaboration and access control. It is a platform for programmers to fix bugs together and host open-source projects. GitHub is designed for the developers and to help them track their changes into a project through the repository. 
+Following are some features of GitHub: 
+
+* Specifies milestones and labels to the projects.
+* Comparison view between branches is allowed.
+* GitHub Pages allows us to publish and host websites within GitHub.
+* Syntax highlight feature.
+* It allows third-party API integrations for bug tracking and cloud hosting.
+
+## Merge Request / Pull requests
+
+Pull requests let you tell others about changes you've pushed to a branch in a repository on GitHub. Once a pull request is opened, you can discuss and review the potential changes with collaborators and add follow-up commits before your changes are merged into the base branch.
+
+## Forking
+
+A fork is a copy of a repository that you manage. Forks let you make changes to a project without affecting the original repository. You can fetch updates from or submit changes to the original repository with pull requests.
 
 
 
-
-
+ 
 
 
