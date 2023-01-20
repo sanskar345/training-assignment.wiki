@@ -7,7 +7,7 @@ The mechanism that Git uses for this checksumming is called a SHA-1 hash. This i
 24b9da6552252987aa493b52f8696cd6d3b00373
 You will see these hash values all over the place in Git because it uses them so much. In fact, Git stores everything in its database not by file name but by the hash value of its contents.
 
-## The Three States
+# The Three States
 
 Pay attention now — here is the main thing to remember about Git if you want the rest of your learning process to go smoothly. Git has three main states that your files can reside in: modified, staged, and committed:
 
@@ -17,7 +17,7 @@ Pay attention now — here is the main thing to remember about Git if you wa
 
 * Committed means that the data is safely stored in your local database.
 
-## Git Config
+# Git Config
 
 Checking Your Settings
 If you want to check your configuration settings, you can use the git config --list command to list all the settings Git can find at that point.
@@ -27,7 +27,7 @@ You can also check what Git thinks a specific key’s value is by typing git con
 $ git config user.name
 John Doe
 
-## Getting Help
+# Getting Help
 
 If you ever need help while using Git, there are three equivalent ways to get the comprehensive manual page (manpage) help for any of the Git commands:
 
@@ -42,7 +42,7 @@ n addition, if you don’t need the full-blown manpage help, but just need a qui
 
 $ git add -h
 
-## Getting a Git Repository
+# Getting a Git Repository
 Getting a Git Repository
 You typically obtain a Git repository in one of two ways:
 
@@ -83,11 +83,11 @@ If you want to clone the repository into a directory named something other than 
 $ git clone https://github.com/libgit2/libgit2 mylibgit
 That command does the same thing as the previous one, but the target directory is called mylibgit.
 
-## Recording Changes to the Repository
+# Recording Changes to the Repository
 
 ![](https://git-scm.com/book/en/v2/images/lifecycle.png)
 
-### Checking the Status of Your Files
+# Checking the Status of Your Files
 
 The main tool you use to determine which files are in which state is the git status command.
 
@@ -129,7 +129,7 @@ M  lib/simplegit.rb
 New files that aren’t tracked have a ?? next to them, new files that have been added to the staging area have an A, modified files have an M and so on. There are two columns to the output — the left-hand column indicates the status of the staging area and the right-hand column indicates the status of the working tree. So for example in that output, the README file is modified in the working directory but not yet staged, while the lib/simplegit.rb file is modified and staged. The Rakefile was modified, staged and then modified again, so there are changes to it that are both staged and unstaged.
 
 
-## Ignoring Files
+# Ignoring Files
 
 Often, you’ll have a class of files that you don’t want Git to automatically add or even show you as being untracked. These are generally automatically generated files such as log files or files produced by your build system. In such cases, you can create a file listing patterns to match them named .gitignore. Here is an example .gitignore file:
 
@@ -154,28 +154,28 @@ Glob patterns are like simplified regular expressions that shells use. An asteri
 
 Here is another example .gitignore file:
 
-# ignore all .a files
+ ignore all .a files
 *.a
 
-# but do track lib.a, even though you're ignoring .a files above
+ but do track lib.a, even though you're ignoring .a files above
 !lib.a
 
-# only ignore the TODO file in the current directory, not subdir/TODO
+ only ignore the TODO file in the current directory, not subdir/TODO
 /TODO
 
-# ignore all files in any directory named build
+ ignore all files in any directory named build
 build/
 
-# ignore doc/notes.txt, but not doc/server/arch.txt
+ ignore doc/notes.txt, but not doc/server/arch.txt
 doc/*.txt
 
-# ignore all .pdf files in the doc/ directory and any of its subdirectories
+ ignore all .pdf files in the doc/ directory and any of its subdirectories
 doc/**/*.pdf
 
-## Viewing Your Staged and Unstaged Changes
+# Viewing Your Staged and Unstaged Changes
 If the git status command is too vague for you — you want to know exactly what you changed, not just which files were changed — you can use the git diff command.
 
-## Committing Your Changes
+# Committing Your Changes
 Now that your staging area is set up the way you want it, you can commit your changes. Remember that anything that is still unstaged — any files you have created or modified that you haven’t run git add on since you edited them — won’t go into this commit. They will stay as modified files on your disk. In this case, let’s say that the last time you ran git status, you saw that everything was staged, so you’re ready to commit your changes. The simplest way to commit is to type git commit:
 
 $ git commit
@@ -195,7 +195,7 @@ Note the backslash (\) in front of the *. This is necessary because Git does its
 $ git rm \*~
 This command removes all files whose names end with a ~.
 
-## Moving Files
+# Moving Files
 Unlike many other VCSs, Git doesn’t explicitly track file movement. If you rename a file in Git, no metadata is stored in Git that tells it you renamed the file. However, Git is pretty smart about figuring that out after the fact — we’ll deal with detecting file movement a bit later.
 
 Thus it’s a bit confusing that Git has a mv command. If you want to rename a file in Git, you can run something like:
@@ -212,7 +212,7 @@ Changes to be committed:
 
     renamed:    README.md -> README
 
-## Viewing the Commit History
+# Viewing the Commit History
 After you have created several commits, or if you have cloned a repository with an existing commit history, you’ll probably want to look back to see what has happened. The most basic and powerful tool to do this is the git log command.
 
 <html>
@@ -237,9 +237,8 @@ Option | Description
 </html>
 
 
-## Undoing Things
+# Undoing Things
 
-## Undoing Things
 At any stage, you may want to undo something. Here, we’ll review a few basic tools for undoing changes that you’ve made. Be careful, because you can’t always undo some of these undos. This is one of the few areas in Git where you may lose some work if you do it wrong.
 
 One of the common undos takes place when you commit too early and possibly forget to add some files, or you mess up your commit message. If you want to redo that commit, make the additional changes you forgot, stage them, and commit again using the --amend option:
@@ -327,13 +326,13 @@ From https://github.com/paulboone/ticgit
  * [new branch]      ticgit     -> pb/ticgit
 Paul’s master branch is now accessible locally as pb/master — you can merge it into one of your branches, or you can check out a local branch at that point if you want to inspect it. We’ll go over what branches are and how to use them in much more detail in [Git Branching](https://git-scm.com/book/en/v2/ch00/ch03-git-branching).
 
-## Pushing to Your Remotes
+# Pushing to Your Remotes
 When you have your project at a point that you want to share, you have to push it upstream. The command for this is simple: git push <remote> <branch>. If you want to push your master branch to your origin server (again, cloning generally sets up both of those names for you automatically), then you can run this to push any commits you’ve done back up to the server:
 
 $ git push origin master
 This command works only if you cloned from a server to which you have write access and if nobody has pushed in the meantime. If you and someone else clone at the same time and they push upstream and then you push upstream, your push will rightly be rejected. You’ll have to fetch their work first and incorporate it into yours before you’ll be allowed to push. See [Git Branching](https://git-scm.com/book/en/v2/ch00/ch03-git-branching) for more detailed information on how to push to remote servers.
 
-## Inspecting a Remote
+# Inspecting a Remote
 If you want to see more information about a particular remote, you can use the git remote show <remote> command. If you run this command with a particular shortname, such as origin, you get something like this:
 
 $ git remote show origin
@@ -349,7 +348,7 @@ $ git remote show origin
   Local ref configured for 'git push':
     master pushes to master (up to date)
 
-## Renaming and Removing Remotes
+# Renaming and Removing Remotes
 You can run git remote rename to change a remote’s shortname. For instance, if you want to rename pb to paul, you can do so with git remote rename:
 
 $ git remote rename pb paul
@@ -366,7 +365,7 @@ origin
 Once you delete the reference to a remote this way, all remote-tracking branches and configuration settings associated with that remote are also deleted.
 
 
-## Branching -- 
+# Branching -- 
 
 ## Creating a New Branch
 
@@ -392,13 +391,13 @@ This moves HEAD to point to the testing branch.
 
 command git branch -d branchName
 
-## Basic Merging
+# Basic Merging
 
 $ git checkout master
 Switched to branch 'master'
 $ git merge iss53
 
-## Git Merge Conflicts
+# Git Merge Conflicts
 
 <html>
 <body>
@@ -501,27 +500,7 @@ All conflicts fixed but you are still merging.
 Changes to be committed:
 
     modified:   index.html
-If you’re happy with that, and you verify that everything that had conflicts has been staged, you can type git commit to finalize the merge commit. The commit message by default looks something like this:
 
-Merge branch 'iss53'
-
-Conflicts:
-    index.html
-#
-# It looks like you may be committing a merge.
-# If this is not correct, please remove the file
-#	.git/MERGE_HEAD
-# and try again.
-
-
-# Please enter the commit message for your changes. Lines starting
-# with '#' will be ignored, and an empty message aborts the commit.
-# On branch master
-# All conflicts fixed but you are still merging.
-#
-# Changes to be committed:
-#	modified:   index.html
-#
 If you think it would be helpful to others looking at this merge in the future, you can modify this commit message with details about how you resolved the merge and explain why you did the changes you made if these are not obvious.
 
 <html>
@@ -563,13 +542,13 @@ Caution | Do not rename branches that are still in use by other collaborators. D
 </body>
 </html>
 
-## Git Rebase
+# Git Rebase
 
 With the rebase command, you can take all the changes that were committed on one branch and replay them on a different branch.
 
-## Reset and Revert
+# Reset and Revert
 
-### git reset
+## git reset
 
 * git reset is used when we want to unstage a file and bring our changes back to the working directory. git reset can also be used to remove commits from the local repository.
 
@@ -586,13 +565,13 @@ With the rebase command, you can take all the changes that were committed on one
 > We cannot remove a specific commit with the help of git reset , for ex : we cannot say that we want to remove the second commit or the third commit , we can only remove latest commit or latest 2 commits … latest N commits.(HEAD~n) [n here means n recent commits that needs to be deleted].
 
 
-### git revert
+## git revert
 
 * git revert is used to remove the commits from the remote repository. Since now our changes are in the working directory, let’s add those changes to the staging area and commit them.
 
 command - git revert <commit id of the commit that needs to be removed>
 
-Points to keep in mind – 
+### Points to keep in mind – 
 
 * Using git revert we can undo any commit , not like git reset where we could just remove “n” recent commits.
 
@@ -613,11 +592,11 @@ Can be used to manipulate commits or files. | Can be used to manipulate commits 
 </body>
 </html>
 
-## Cherry Pick
+# Cherry Pick
 
 * git cherry-pick is a powerful command that enables arbitrary Git commits to be picked by reference and appended to the current working HEAD. Cherry picking is the act of picking a commit from a branch and applying it to another. git cherry-pick can be useful for undoing changes. For example, say a commit is accidently made to the wrong branch. You can switch to the correct branch and cherry-pick the commit to where it should belong.
 
-### How to use git cherry pick
+## How to use git cherry pick
 To demonstrate how to use git cherry-pick let us assume we have a repository with the following branch state:
 
     a - b - c - d   Main
@@ -642,7 +621,7 @@ Once executed our Git history will look like:
            e - f - g Feature
 The f commit has been successfully picked into the main branch
 
-## Merge conflicts
+# Merge conflicts
 
 * Merging and conflicts are a common part of the Git experience. Conflicts in other version control tools like SVN can be costly and time-consuming. Git makes merging super easy. Most of the time, Git will figure out how to automatically integrate new changes.
 
@@ -673,7 +652,7 @@ Executing git merge with the --abort option will exit from the merge process and
 git reset
 Git reset can be used during a merge conflict to reset conflicted files to a know good state
 
-## Stashing
+# Stashing
 
 * git stash temporarily shelves (or stashes) changes you've made to your working copy so you can work on something else, and then come back and re-apply them later on. Stashing is handy if you need to quickly switch context and work on something else, but you're mid-way through a code change and aren't quite ready to commit.
 
@@ -685,7 +664,7 @@ Git reset can be used during a merge conflict to reset conflicted files to a kno
 
 * Cleaning up your stash -- If you decide you no longer need a particular stash, you can delete it with git stash drop.
 
-## Git Remote
+# Git Remote
 
 * The git remote command lets you create, view, and delete connections to other repositories. Remote connections are more like bookmarks rather than direct links into other repositories. Instead of providing real-time access to another repository, they serve as convenient names that can be used to reference a not-so-convenient URL
 
@@ -702,15 +681,15 @@ Creating and modifying git remote configurations --
 
 * git remote rename <old-name> <new-name>
 
-## Pull & Push
+# Pull & Push
 
-### git pull
+## git pull
 
 * The git pull command is used to fetch and download content from a remote repository and immediately update the local repository to match that content. Merging remote upstream changes into your local repository is a common task in Git-based collaboration work flows. The git pull command is actually a combination of two other commands, git fetch followed by git merge. In the first stage of operation git pull will execute a git fetch scoped to the local branch that HEAD is pointed at. Once the content is downloaded, git pull will enter a merge workflow. A new merge commit will be-created and HEAD updated to point at the new commit.
 
 git pull <remote> 
 
-### git push
+## git push
 
 * The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. It's the counterpart to git fetch, but whereas fetching imports commits to local branches, pushing exports commits to remote branches. Remote branches are configured using the git remote command. Pushing has the potential to overwrite changes, caution should be taken when pushing.
 
@@ -727,9 +706,9 @@ Push all of your local branches to the specified remote.
 * git push <remote> --tags
 Tags are not automatically pushed when you push a branch or use the --all option. The --tags flag sends all of your local tags to the remote repository.
 
-## GitHub & GitLab
+# GitHub & GitLab
 
-### GitLab
+## GitLab
 
 GitLab is a repository hosting manager tool that is developed by GitLab Inc and is used for the software development process. It provides a variety of management by which we can streamline our collaborative workflow for completing the software development lifecycle. It also allows us to import the repository from Google Code, Bitbucket, etc. 
 Following are some features of GitLab: 
@@ -740,7 +719,7 @@ Following are some features of GitLab:
 * More Spontaneous User interface and authentication features.
 * User Permission and Branch protection are enhanced.
 
-### GitHub
+## GitHub
 
 GitHub is a repository hosting service tool that features collaboration and access control. It is a platform for programmers to fix bugs together and host open-source projects. GitHub is designed for the developers and to help them track their changes into a project through the repository. 
 Following are some features of GitHub: 
@@ -751,11 +730,11 @@ Following are some features of GitHub:
 * Syntax highlight feature.
 * It allows third-party API integrations for bug tracking and cloud hosting.
 
-## Merge Request / Pull requests
+# Merge Request / Pull requests
 
 Pull requests let you tell others about changes you've pushed to a branch in a repository on GitHub. Once a pull request is opened, you can discuss and review the potential changes with collaborators and add follow-up commits before your changes are merged into the base branch.
 
-## Forking
+# Forking
 
 A fork is a copy of a repository that you manage. Forks let you make changes to a project without affecting the original repository. You can fetch updates from or submit changes to the original repository with pull requests.
 
