@@ -675,6 +675,18 @@ Git reset can be used during a merge conflict to reset conflicted files to a kno
 
 ## Stashing
 
+* git stash temporarily shelves (or stashes) changes you've made to your working copy so you can work on something else, and then come back and re-apply them later on. Stashing is handy if you need to quickly switch context and work on something else, but you're mid-way through a code change and aren't quite ready to commit.
+
+* Stashing your work -- The git stash command takes your uncommitted changes (both staged and unstaged), saves them away for later use, and then reverts them from your working copy.
+
+* Re-applying your stashed changes -- You can reapply previously stashed changes with git stash pop
+
+* Viewing stash diffs -- You can view a summary of a stash with git stash show
+
+* Cleaning up your stash -- If you decide you no longer need a particular stash, you can delete it with git stash drop.
+
+
+
 
 
 
