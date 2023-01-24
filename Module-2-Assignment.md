@@ -351,7 +351,7 @@ Assignment | assignment | = += -= *= /= %= &= ^= \|= <<= >>= >>>=
 </body>
 </html>
 
-# Instanceof
+## Instanceof
 
 The java instanceof operator is used to test whether the object is an instance of the specified type (class or subclass or interface).
 
@@ -367,11 +367,60 @@ class Simple1{
  }  
 }  
 
-# Conditional
+## Conditional
 
+### Java Conditions and If Statements
+You already know that Java supports the usual logical conditions from mathematics:
 
-# Logical
-# Arithmetic
+* Less than: a < b
+* Less than or equal to: a <= b
+* Greater than: a > b
+* Greater than or equal to: a >= b
+* Equal to a == b
+* Not Equal to: a != b
+You can use these conditions to perform different actions for different decisions.
+
+### Java has the following conditional statements:
+
+* Use if to specify a block of code to be executed, if a specified condition is true
+* Use else to specify a block of code to be executed, if the same condition is false
+* Use else if to specify a new condition to test, if the first condition is false
+* Use switch to specify many alternative blocks of code to be executed
+
+## Logical
+
+ <html>
+<body>
+<!--StartFragment--><p style="margin: 0px 0px 16px; padding: 0px; box-sizing: border-box; user-select: text !important; color: rgba(37, 38, 94, 0.7); font-size: 18px; line-height: 30px; font-family: euclid_circular_a, Arial, &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(249, 250, 252); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Logical operators are used to check whether an expression is<span> </span><code style="margin: 0px 2px; padding: 0px 4px; box-sizing: border-box; font-family: &quot;Droid Sans Mono&quot;, Inconsolata, Menlo, Consolas, &quot;Bitstream Vera Sans Mono&quot;, Courier, monospace; font-size: 14px; border: 1px solid rgb(211, 220, 230); border-radius: 4px; font-style: normal; display: inline-block; line-height: 20px;">true</code><span> </span>or<span> </span><code style="margin: 0px 2px; padding: 0px 4px; box-sizing: border-box; font-family: &quot;Droid Sans Mono&quot;, Inconsolata, Menlo, Consolas, &quot;Bitstream Vera Sans Mono&quot;, Courier, monospace; font-size: 14px; border: 1px solid rgb(211, 220, 230); border-radius: 4px; font-style: normal; display: inline-block; line-height: 20px;">false</code>. They are used in decision making.</p><div class="table-responsive" style="margin: 0px 0px 28px; padding: 0px; box-sizing: border-box; overflow-x: auto; width: 760px; display: block; box-shadow: rgb(211, 220, 230) 0px 0px 0px 1px; border-radius: 4px; background-color: rgb(248, 250, 255); color: rgb(37, 38, 94); font-family: euclid_circular_a, Arial, &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+Operator | Example | Meaning
+-- | -- | --
+&& (Logical AND) | expression1 && expression2 | true only if both expression1 and expression2 are true
+\|\| (Logical OR) | expression1 \|\| expression2 | true if either expression1 or expression2 is true
+! (Logical NOT) | !expression | true if expression is false and vice versa
+
+</div><!--EndFragment-->
+</body>
+</html>
+
+## Arithmetic
+
+<html>
+<body>
+<!--StartFragment--><p style="margin: 0px 0px 16px; padding: 0px; box-sizing: border-box; user-select: text !important; color: rgba(37, 38, 94, 0.7); font-size: 18px; line-height: 30px; font-family: euclid_circular_a, Arial, &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(249, 250, 252); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Arithmetic operators are used to perform arithmetic operations on variables and data. For example,</p><pre style="margin: 0px 0px 16px; padding: 16px; box-sizing: border-box; font-family: &quot;Droid Sans Mono&quot;, Inconsolata, Menlo, Consolas, &quot;Bitstream Vera Sans Mono&quot;, Courier, monospace; font-size: 14px; border-radius: 4px; border: 1px solid rgb(211, 220, 230); background-color: rgb(56, 59, 64); overflow: auto; line-height: 20px; color: rgb(213, 213, 213); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; max-height: 600px;"><code class="java hljs" style="margin: 0px; padding: 0px; box-sizing: border-box; font-family: &quot;Droid Sans Mono&quot;, Inconsolata, Menlo, Consolas, &quot;Bitstream Vera Sans Mono&quot;, Courier, monospace; font-size: 14px; color: rgb(211, 211, 211); background: rgb(56, 59, 64); border: none; border-radius: 4px; font-style: normal; display: inline-block; line-height: 20px; width: 726.4px;">a + b;</code></pre><p style="margin: 0px 0px 16px; padding: 0px; box-sizing: border-box; user-select: text !important; color: rgba(37, 38, 94, 0.7); font-size: 18px; line-height: 30px; font-family: euclid_circular_a, Arial, &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(249, 250, 252); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Here, the<span> </span><code style="margin: 0px 2px; padding: 0px 4px; box-sizing: border-box; font-family: &quot;Droid Sans Mono&quot;, Inconsolata, Menlo, Consolas, &quot;Bitstream Vera Sans Mono&quot;, Courier, monospace; font-size: 14px; border: 1px solid rgb(211, 220, 230); border-radius: 4px; font-style: normal; display: inline-block; line-height: 20px;">+</code><span> </span>operator is used to add two variables<span> </span><var style="margin: 0px 2px; padding: 0px 4px; box-sizing: border-box; border: 1px solid rgb(211, 220, 230); border-radius: 4px; font-style: normal; font-family: &quot;Droid Sans Mono&quot;, Inconsolata, Menlo, Consolas, &quot;Bitstream Vera Sans Mono&quot;, Courier, monospace; display: inline-block; font-size: 14px; line-height: 20px;">a</var><span> </span>and<span> </span><var style="margin: 0px 2px; padding: 0px 4px; box-sizing: border-box; border: 1px solid rgb(211, 220, 230); border-radius: 4px; font-style: normal; font-family: &quot;Droid Sans Mono&quot;, Inconsolata, Menlo, Consolas, &quot;Bitstream Vera Sans Mono&quot;, Courier, monospace; display: inline-block; font-size: 14px; line-height: 20px;">b</var>. Similarly, there are various other arithmetic operators in Java.</p><div class="table-responsive" style="margin: 0px 0px 28px; padding: 0px; box-sizing: border-box; overflow-x: auto; width: 760px; display: block; box-shadow: rgb(211, 220, 230) 0px 0px 0px 1px; border-radius: 4px; background-color: rgb(248, 250, 255); color: rgb(37, 38, 94); font-family: euclid_circular_a, Arial, &quot;Source Sans Pro&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+Operator | Operation
+-- | --
++ | Addition
+- | Subtraction
+* | Multiplication
+/ | Division
+% | Modulo Operation (Remainder after division)
+
+</div><!--EndFragment-->
+</body>
+</html>
+
 # Control Flow Statements
 # For Loop
 # Enhanced For Loop
