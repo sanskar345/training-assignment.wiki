@@ -422,13 +422,113 @@ Operator | Operation
 </html>
 
 # Control Flow Statements
-# For Loop
-# Enhanced For Loop
-# While Loop
-# Switch
-# Do Loop
-# Continue/Break
-# Labelled/Unlabelled Statements
+## For Loop
+
+for (int i = 0; i < 5; i++) {
+  System.out.println(i);
+}
+
+## Enhanced For Loop
+
+for(data_type variable : array | collection){  
+//body of for-each loop  
+}  
+
+## While Loop
+
+while (condition){    
+//code to be executed   
+I ncrement / decrement statement  
+}    
+
+## Switch
+
+switch(expression) {
+  case x:
+    // code block
+    break;
+  case y:
+    // code block
+    break;
+  default:
+    // code block
+}
+
+## Do Loop
+
+do{    
+//code to be executed / loop body  
+//update statement   
+}while (condition);  
+
+## Continue/Break
+
+* Java Break
+You have already seen the break statement used in an earlier chapter of this tutorial. It was used to "jump out" of a switch statement.
+
+The break statement can also be used to jump out of a loop.
+
+This example stops the loop when i is equal to 4:
+
+Example
+for (int i = 0; i < 10; i++) {
+  if (i == 4) {
+    break;
+  }
+  System.out.println(i);
+}
+
+* Java Continue
+The continue statement breaks one iteration (in the loop), if a specified condition occurs, and continues with the next iteration in the loop.
+
+This example skips the value of 4:
+
+Example
+for (int i = 0; i < 10; i++) {
+  if (i == 4) {
+    continue;
+  }
+  System.out.println(i);
+}
+
+## Labelled/Unlabelled Statements
+
+Yes. Java supports labeled statements. You can put a label before a for statement and use the break/continue controls to jump to that label. 
+
+Example
+See the example below.
+
+[Live Demo](http://tpcg.io/MblYXv)
+
+public class Tester {
+   public static void main(String args[]) {
+
+      first:
+         for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++){
+               if(i == 1){
+                  continue first;
+               }
+               System.out.print(" [i = " + i + ", j = " + j + "] ");
+            }
+         }
+         System.out.println();
+     
+      second:
+         for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++){
+               if(i == 1){
+                  break second;
+               }
+               System.out.print(" [i = " + i + ", j = " + j + "] ");
+            }
+         }
+   }
+}
+first is the label for first outermost for loop and continue first cause the loop to skip print statement if i = 1;
+
+second is the label for second outermost for loop and continue second cause the loop to break the loop.
+
 # Exceptions
 # Using Try-Catch and Try-with-Resource
 # Finally
