@@ -29,19 +29,19 @@ It is used for:
 # Java Fundamentals
 
 ##  Declarations and Access Controls
-*Introduction
+* Introduction
 In Java, creating a variable is also referred to as declaring a variable. To create a variable in Java, you must specify its type and name. This blog will talk about how declaration in Java works and the steps to create (declare) a variable and its different types such as Local variables, Instance variables. We will also learn constructors, Java access modifiers.
 
-*Source File Declaration:
+* Source File Declaration:
 A Java file can have only one public class. If one source file contains a public class, the Java filename should be the public class name. Also, a Java source file can only have one package statement and unlimited import statements. The package statement (if any) must be the primary (non-comment) line during a source file and the import statements (if any) must come after the package and before the category declaration.
 
-*Identifiers Declaration:
+* Identifiers Declaration:
 Identifiers in Java can begin with a letter, an underscore, or a currency character. Other types of naming are not allowed. They can be of any length. Only in the case of JavaBeans methods, they must be named using CamelCase, and counting on the method’s purpose, must start with set, get, is, add, or remove. In Java, we have variables, methods, classes, packages, and interfaces as identifiers.
  
-*Local Variables:
+* Local Variables:
 The scope of local variables will be only within the given method or class. These variables should be initialized during declaration. Access modifiers cannot be applied to local variables.
 
-*Instance Variables:
+* Instance Variables:
 Instance variables are values that can be defined inside the class but outside the methods and begin to live when the class is defined.
 
 Here, unlike local variables, we don’t need to assign initial values.
@@ -49,7 +49,7 @@ It can be defined as public, private, and protected.
 It can be defined as a final.
 It cannot be defined as abstract and static.
 
-*Constructors:
+* Constructors:
 We use the constructor to create new objects. Each class is built by the compiler, even if we do not create a constructor defined in itself. constructors can take arguments, including methods and variable arguments. They must have the same name as the name of the class in which it is defined. They can be defined as public, protected, or private. Static cannot be defined because it has a responsibility to create objects. Since it cannot be overridden, it cannot be defined as final and abstract. When the constructor is overloaded, the compiler does not define the default constructor, so we have to define it. The constructor creation order is from bottom to top in the inheritance tree.
 
 * Static:
@@ -67,7 +67,7 @@ It is a structure that allows a variable to be constrained to be predefined by o
 * The abstract class can contain both the non-abstract method and abstract method, or it may not contain any abstract method.
 * All abstract methods should be overridden by the first concrete (non-abstract) class that extends the abstract class.
 
-*Java Class Access Modifiers:
+* Java Class Access Modifiers:
 Access modifiers are an important part of a declaration that can be accessed outside the class or package in which it is made. Access modifiers enable you to decide whether a declaration is limited to a particular class, a class including its subclasses, a package, or if it is freely accessible. Java language has four access modifiers: public, protected, and private.
  
 Public Enables a class or interfaces to be located outside of its package. It also permits a variable, method, or constructor to be located anywhere its class may be accessed.
@@ -125,7 +125,7 @@ public class Bicycle {
 
 ##  Constructors, Destructors
 
-###Constructor
+### Constructor
 
 In [Java], a constructor is a block of codes similar to the method. It is called when an instance of the [class] is created. At the time of calling constructor, memory for the object is allocated in the memory.
 
@@ -134,7 +134,7 @@ Every time an object is created using the new() keyword, at least one constructo
 It calls a default constructor if there is no constructor available in the class. In such case, Java compiler provides a default constructor by default.
 There are two types of constructors in Java: no-arg constructor, and parameterized constructor.
 
-###Destructor
+### Destructor
 
 It is a special method that automatically gets called when an object is no longer used. When an object completes its life-cycle the garbage collector deletes that object and deallocates or releases the memory occupied by the object.
 
@@ -273,10 +273,42 @@ Constant | It should be in uppercase letters such as RED, YELLOW.If the name con
 </html>
 
 # OOPs
-# Encapsulation
-# Inheritance
-# Polymorphism
-# Overriding/Overloading
+##  Encapsulation
+
+Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule which is mixed of several medicines.
+We can create a fully encapsulated class in Java by making all the data members of the class private. Now we can use setter and getter methods to set and get the data in it.
+
+The Java Bean class is the example of a fully encapsulated class.
+
+##  Inheritance
+
+Inheritance in Java
+[Inheritance](https://www.javatpoint.com/inheritance-in-java#)
+[Types of Inheritance](https://www.javatpoint.com/inheritance-in-java#inheritancetypes)
+[Why multiple inheritance is not possible in Java in case of class?](https://www.javatpoint.com/inheritance-in-java#inheritancenotmultiple)
+Inheritance in Java is a mechanism in which one object acquires all the properties and behaviors of a parent object. It is an important part of [OOPs](https://www.javatpoint.com/java-oops-concepts) (Object Oriented programming system).
+
+The idea behind inheritance in Java is that you can create new [classes](https://www.javatpoint.com/object-and-class-in-java) that are built upon existing classes. When you inherit from an existing class, you can reuse methods and fields of the parent class. Moreover, you can add new methods and fields in your current class also.
+
+Inheritance represents the IS-A relationship which is also known as a parent-child relationship.
+
+Why use inheritance in java
+For [Method Overriding](https://www.javatpoint.com/method-overriding-in-java) (so [runtime polymorphism](https://www.javatpoint.com/runtime-polymorphism-in-java) can be achieved).
+For Code Reusability.
+Terms used in Inheritance
+Class: A class is a group of objects which have common properties. It is a template or blueprint from which objects are created.
+Sub Class/Child Class: Subclass is a class which inherits the other class. It is also called a derived class, extended class, or child class.
+Super Class/Parent Class: Superclass is the class from where a subclass inherits the features. It is also called a base class or a parent class.
+Reusability: As the name specifies, reusability is a mechanism which facilitates you to reuse the fields and methods of the existing class when you create a new class. You can use the same fields and methods already defined in the previous class.
+The syntax of Java Inheritance
+class Subclass-name extends Superclass-name  
+{  
+   //methods and fields  
+}  
+The extends keyword indicates that you are making a new class that derives from an existing class. The meaning of "extends" is to increase the functionality.
+
+##  Polymorphism
+##  Overriding/Overloading
 # Operators
 # Instanceof
 # Conditional
