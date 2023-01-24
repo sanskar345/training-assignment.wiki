@@ -325,6 +325,32 @@ Method Overloading: When there are multiple functions with the same name but dif
 
 
 # Operators
+
+<html>
+<body>
+<!--StartFragment--><h2 class="h2" style="line-height: 1.3em; font-family: erdana, helvetica, arial, sans-serif; color: rgb(97, 11, 56); font-weight: 400; font-size: 25px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Java Operator</h2>
+
+Operator Type | Category | Precedence
+-- | -- | --
+Unary | postfix | expr++ expr--
+prefix | ++expr --expr +expr -expr ~ !
+Arithmetic | multiplicative | * / %
+additive | + -
+Shift | shift | << >> >>>
+Relational | comparison | < > <= >= instanceof
+equality | == !=
+Bitwise | bitwise AND | &
+bitwise exclusive OR | ^
+bitwise inclusive OR | \|
+Logical | logical AND | &&
+logical OR | \|\|
+Ternary | ternary | ? :
+Assignment | assignment | = += -= *= /= %= &= ^= \|= <<= >>= >>>=
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
 # Instanceof
 # Conditional
 # Logical
