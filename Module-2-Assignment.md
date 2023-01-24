@@ -26,3 +26,321 @@ It is used for:
 * Java is an object oriented language which gives a clear structure to programs and allows code to be reused, lowering development costs
 * As Java is close to [C++] and [C#], it makes it easy for programmers to switch to Java or vice versa.
 
+# Java Fundamentals
+
+##  Declarations and Access Controls
+*Introduction
+In Java, creating a variable is also referred to as declaring a variable. To create a variable in Java, you must specify its type and name. This blog will talk about how declaration in Java works and the steps to create (declare) a variable and its different types such as Local variables, Instance variables. We will also learn constructors, Java access modifiers.
+
+*Source File Declaration:
+A Java file can have only one public class. If one source file contains a public class, the Java filename should be the public class name. Also, a Java source file can only have one package statement and unlimited import statements. The package statement (if any) must be the primary (non-comment) line during a source file and the import statements (if any) must come after the package and before the category declaration.
+
+*Identifiers Declaration:
+Identifiers in Java can begin with a letter, an underscore, or a currency character. Other types of naming are not allowed. They can be of any length. Only in the case of JavaBeans methods, they must be named using CamelCase, and counting on the method’s purpose, must start with set, get, is, add, or remove. In Java, we have variables, methods, classes, packages, and interfaces as identifiers.
+ 
+*Local Variables:
+The scope of local variables will be only within the given method or class. These variables should be initialized during declaration. Access modifiers cannot be applied to local variables.
+
+*Instance Variables:
+Instance variables are values that can be defined inside the class but outside the methods and begin to live when the class is defined.
+
+Here, unlike local variables, we don’t need to assign initial values.
+It can be defined as public, private, and protected.
+It can be defined as a final.
+It cannot be defined as abstract and static.
+
+*Constructors:
+We use the constructor to create new objects. Each class is built by the compiler, even if we do not create a constructor defined in itself. constructors can take arguments, including methods and variable arguments. They must have the same name as the name of the class in which it is defined. They can be defined as public, protected, or private. Static cannot be defined because it has a responsibility to create objects. Since it cannot be overridden, it cannot be defined as final and abstract. When the constructor is overloaded, the compiler does not define the default constructor, so we have to define it. The constructor creation order is from bottom to top in the inheritance tree.
+
+* Static:
+It allows invoking the variable and method that it defines without the need for any object. Abstract and static cannot be defined together, because the method presented as static can be called without creating objects and by giving parameters directly. The abstract is called to override a method. Abstract and static cannot be used together because static has different purposes in this respect.
+
+* ENUM:
+It is a structure that allows a variable to be constrained to be predefined by one value. With Enum’s getValues method, we can reach all values of enums. This is the most effective way to define and use constants in our Java program. 
+
+### Features of Java Class Modifiers (non-access):
+* Classes can be defined as final, abstract, or strictfp.
+* Classes cannot be defined as both final and abstract.
+* Subclasses of the final classes cannot be created.
+* Instances of abstract classes are not created.
+* Even if there is one abstract method in a class, this class should also be defined as abstract.
+* The abstract class can contain both the non-abstract method and abstract method, or it may not contain any abstract method.
+* All abstract methods should be overridden by the first concrete (non-abstract) class that extends the abstract class.
+
+*Java Class Access Modifiers:
+Access modifiers are an important part of a declaration that can be accessed outside the class or package in which it is made. Access modifiers enable you to decide whether a declaration is limited to a particular class, a class including its subclasses, a package, or if it is freely accessible. Java language has four access modifiers: public, protected, and private.
+ 
+Public Enables a class or interfaces to be located outside of its package. It also permits a variable, method, or constructor to be located anywhere its class may be accessed.
+Protected: Enables a variable, method, or constructor to be accessed by classes or interfaces of the same package or by subclasses of the class in which it is declared.
+Private: Prevents a variable, method, or constructor from being accessed only from within the class in which it is declared.
+Default: The default access occurs when none of the above access specifiers are specified. In such a case, the member is accessible within the package but not without the Java package.
+
+##  Declare Classes
+
+Classes defined in the following way:
+
+class MyClass {
+    // field, constructor, and 
+    // method declarations
+}
+
+##  Declare Interfaces
+
+Syntax:
+interface <interface_name>{  
+      
+    // declare constant fields  
+    // declare methods that abstract   
+    // by default.  
+}  
+
+##  Declare Class Members
+
+Example - 
+
+public class Bicycle {
+        
+    private int cadence;
+    private int gear;
+    private int speed;
+    private int id;
+    private static int numberOfBicycles = 0;
+        
+    public Bicycle(int startCadence, int startSpeed, int startGear){
+        gear = startGear;
+        cadence = startCadence;
+        speed = startSpeed;
+
+        // increment number of Bicycles
+        // and assign ID number
+        id = ++numberOfBicycles;
+    }
+
+    // new method to return the ID instance variable
+    public int getID() {
+        return id;
+    }
+        ...
+}
+
+##  Constructors, Destructors
+
+###Constructor
+
+In [Java], a constructor is a block of codes similar to the method. It is called when an instance of the [class] is created. At the time of calling constructor, memory for the object is allocated in the memory.
+
+It is a special type of method which is used to initialize the object.
+Every time an object is created using the new() keyword, at least one constructor is called.
+It calls a default constructor if there is no constructor available in the class. In such case, Java compiler provides a default constructor by default.
+There are two types of constructors in Java: no-arg constructor, and parameterized constructor.
+
+###Destructor
+
+It is a special method that automatically gets called when an object is no longer used. When an object completes its life-cycle the garbage collector deletes that object and deallocates or releases the memory occupied by the object.
+
+It is also known as finalizers that are non-deterministic. In [Java](https://www.javatpoint.com/java-tutorial), the allocation and deallocation of objects handled by the garbage collector. The invocation of finalizers is not guaranteed because it invokes implicitly.
+
+It is difficult for the programmer to forcefully execute the garbage collector to destroy the object. But Java provides an alternative way to do the same. The Java Object class provides the finalize() method that works the same as the destructor.
+
+##  Access Modifiers (Public, Private, Protected)
+
+There are four types of Java access modifiers:
+
+*Private: The access level of a private modifier is only within the class. It cannot be accessed from outside the class.
+*Default: The access level of a default modifier is only within the package. It cannot be accessed from outside the package. If you do not specify any access level, it will be the default.
+*Protected: The access level of a protected modifier is within the package and outside the package through child class. If you do not make the child class, it cannot be accessed from outside the package.
+*Public: The access level of a public modifier is everywhere. It can be accessed from within the class, outside the class, within the package and outside the package.
+
+##  Initialization Blocks
+
+In order to perform any operations while assigning values to an instance data member, an initializer block is used. In simpler terms, the initializer block is used to declare/initialize the common part of various constructors of a class. It runs every time whenever the object is created. 
+
+The initializer block contains the code that is always executed whenever an instance is created and it runs each time when an object of the class is created. There are 3 areas where we can use the initializer blocks:
+
+* Constructors
+* Methods
+* Blocks 
+Tip: If we want to execute some code once for all objects of a class then we will be using [Static Block in Java]
+
+##  Arrays, Enums
+
+Types of Array in java
+There are two types of array.
+
+* Single Dimensional Array
+* Multidimensional Array
+### Single Dimensional Array in Java
+Syntax to Declare an Array in Java
+
+dataType[] arr; (or)  
+dataType []arr; (or)  
+dataType arr[];  
+Instantiation of an Array in Java
+
+arrayRefVar=new datatype[size];  
+### Example of Java Array
+Let's see the simple example of java array, where we are going to declare, instantiate, initialize and traverse an array.
+
+//Java Program to illustrate how to declare, instantiate, initialize  
+//and traverse the Java array.  
+class Testarray{  
+public static void main(String args[]){  
+int a[]=new int[5];//declaration and instantiation  
+a[0]=10;//initialization  
+a[1]=20;  
+a[2]=70;  
+a[3]=40;  
+a[4]=50;  
+//traversing array  
+for(int i=0;i<a.length;i++)//length is the property of array  
+System.out.println(a[i]);  
+}}  
+
+### Multidimensional Array in Java
+In such case, data is stored in row and column based index (also known as matrix form).
+
+Syntax to Declare Multidimensional Array in Java
+
+
+dataType[][] arrayRefVar; (or)  
+dataType [][]arrayRefVar; (or)  
+dataType arrayRefVar[][]; (or)  
+dataType []arrayRefVar[];   
+Example to instantiate Multidimensional Array in Java
+
+int[][] arr=new int[3][3];//3 row and 3 column  
+Example to initialize Multidimensional Array in Java
+
+arr[0][0]=1;  
+arr[0][1]=2;  
+arr[0][2]=3;  
+arr[1][0]=4;  
+arr[1][1]=5;  
+arr[1][2]=6;  
+arr[2][0]=7;  
+arr[2][1]=8;  
+arr[2][2]=9;  
+### Example of Multidimensional Java Array
+Let's see the simple example to declare, instantiate, initialize and print the 2Dimensional array.
+
+//Java Program to illustrate the use of multidimensional array  
+class Testarray3{  
+public static void main(String args[]){  
+//declaring and initializing 2D array  
+int arr[][]={{1,2,3},{2,4,5},{4,4,5}};  
+//printing 2D array  
+for(int i=0;i<3;i++){  
+ for(int j=0;j<3;j++){  
+   System.out.print(arr[i][j]+" ");  
+ }  
+ System.out.println();  
+}  
+}}  
+
+## Enums
+
+An enum is a special "class" that represents a group of constants (unchangeable variables, like final variables).
+
+To create an enum, use the enum keyword (instead of class or interface), and separate the constants with a comma. Note that they should be in uppercase letters:
+
+### Example
+enum Level {
+  LOW,
+  MEDIUM,
+  HIGH
+}
+You can access enum constants with the dot syntax:
+
+Level myVar = Level.MEDIUM;
+
+##  Naming Conventions
+
+<html>
+<body>
+<!--StartFragment--><h2 class="h2" style="line-height: 1.3em; font-family: erdana, helvetica, arial, sans-serif; color: rgb(97, 11, 56); font-weight: 400; font-size: 25px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Naming Conventions of the Different Identifiers</h2><p style="user-select: text !important; color: rgb(51, 51, 51); font-family: inter-regular, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">The following table shows the popular conventions used for the different identifiers.</p>
+
+Identifiers Type | Naming Rules | Examples
+-- | -- | --
+Class | It should start with the uppercase letter.It should be a noun such as Color, Button, System, Thread, etc.Use appropriate words, instead of acronyms. | public class Employee{//code snippet}
+Interface | It should start with the uppercase letter.It should be an adjective such as Runnable, Remote, ActionListener.Use appropriate words, instead of acronyms. | interface Printable{//code snippet}
+Method | It should start with lowercase letter.It should be a verb such as main(), print(), println().If the name contains multiple words, start it with a lowercase letter followed by an uppercase letter such as actionPerformed(). | class Employee{// methodvoid draw(){//code snippet}}
+Variable | It should start with a lowercase letter such as id, name.It should not start with the special characters like & (ampersand), $ (dollar), _ (underscore).If the name contains multiple words, start it with the lowercase letter followed by an uppercase letter such as firstName, lastName.Avoid using one-character variables such as x, y, z. | class Employee{// variableint id;//code snippet}
+Package | It should be a lowercase letter such as java, lang.If the name contains multiple words, it should be separated by dots (.) such as java.util, java.lang. | //packagepackage com.javatpoint;class Employee{//code snippet}
+Constant | It should be in uppercase letters such as RED, YELLOW.If the name contains multiple words, it should be separated by an underscore(_) such as MAX_PRIORITY.It may contain digits but not as the first letter. | class Employee{//constantstatic final int MIN_AGE = 18;//code snippet}
+
+<!--EndFragment-->
+</body>
+</html>
+
+# OOPs
+# Encapsulation
+# Inheritance
+# Polymorphism
+# Overriding/Overloading
+# Operators
+# Instanceof
+# Conditional
+# Logical
+# Arithmetic
+# Control Flow Statements
+# For Loop
+# Enhanced For Loop
+# While Loop
+# Switch
+# Do Loop
+# Continue/Break
+# Labelled/Unlabelled Statements
+# Exceptions
+# Using Try-Catch and Try-with-Resource
+# Finally
+# Exception Hierarchy
+# Creating a custom Exception
+# Strings
+# String, StringBuilder and StringBuffer.
+# String manipulation and various methods on String class.
+# String and Memory
+# Dates
+# Working with Dates, TimeZone
+# Date Parsing, Conversion
+# Wrapper Classes
+# Using Wrapper Classes.
+# Creating Wrapper Objects.
+# Autoboxing
+# Wrapper Objects Conversion
+# Garbage Collection
+# Java Memory Management Overview
+# Collections and Generics
+# HashCode and Equals methods.
+# Collections classes.
+# Comparator and Comparable interfaces.
+# Collections Sorting
+# Generics
+# File IO
+# Understanding of various File related classes
+# Read/Write Files
+# Various IO Stream Classes and their usages.
+# Class Hierarchy of various File IO classes.
+# Java Stream API
+# Lambda Expressions
+# Functional Interfaces
+# SupplierConsumer and BiConsumer
+# Predicate and BiPredicate
+# Function and BiFunction
+# UnaryOperator and BinaryOperator
+# Using Java Streams with Collections.
+# Serialization
+# ObjectOutputStream and ObjectInputStream.
+# Object Graphs.
+# Using writeObject and readObject.
+# Inner Classes
+# Regular Inner Classes
+# Method-Local Inner Class
+# Anonymous Inner Class
+# Static Inner Class
+# Threads
+# Creating Threads and starting.
+# Thread States.
+# Sleep, notify, notifyAll, yield, join methods.
+# Synchronization.
+# Locks.
+# Thread Interaction.
