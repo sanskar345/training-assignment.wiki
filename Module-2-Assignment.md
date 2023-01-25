@@ -1060,18 +1060,113 @@ In other words, IO streams in java help to read the data from an input stream su
 
 ## Class Hierarchy of various File IO classes.
 
+
+
+
+
 ![](https://static.javatpoint.com/java/javaio/images/java-outputstream.png)
+
+
+
+
+
+
 
 ![](https://static.javatpoint.com/java/javaio/images/java-inputstream.png)
 
+
+
 # Java Stream API
-# Lambda Expressions
-# Functional Interfaces
-# SupplierConsumer and BiConsumer
-# Predicate and BiPredicate
-# Function and BiFunction
-# UnaryOperator and BinaryOperator
-# Using Java Streams with Collections.
+## Lambda Expressions
+
+Lambda Expressions were added in Java 8.
+
+A lambda expression is a short block of code which takes in parameters and returns a value. Lambda expressions are similar to methods, but they do not need a name and they can be implemented right in the body of a method.
+
+Syntax
+The simplest lambda expression contains a single parameter and an expression:
+
+parameter -> expression
+To use more than one parameter, wrap them in parentheses:
+
+(parameter1, parameter2) -> expression
+Expressions are limited. They have to immediately return a value, and they cannot contain variables, assignments or statements such as if or for. In order to do more complex operations, a code block can be used with curly braces. If the lambda expression needs to return a value, then the code block should have a return statement.
+
+(parameter1, parameter2) -> { code block }
+  
+## Functional Interfaces
+
+Functional Interface is an interface with only single abstract method. As a functional interface can have only one abstract method that’s why it is also known as Single Abstract Method Interfaces or SAM Interfaces. We can either create our own functional interface or can use predefined functional interfaces provided by java.
+
+* Example -- 
+
+package com.w3spoint;
+ 
+@FunctionalInterface  
+interface AddInterface{  
+    void add(int a, int b);  
+}  
+ 
+public class FunctionalInterfaceExample implements AddInterface {
+	public void add(int a, int b){  
+        System.out.println(a+b);  
+    } 
+	public static void main(String args[]){
+		FunctionalInterfaceExample fie = new FunctionalInterfaceExample();  
+        fie.add(10, 20);  
+	}
+}
+
+## SupplierConsumer and BiConsumer
+
+A supplier is any method which takes no arguments and returns a value. Its job is to supply an instance of an expected class.
+
+Whereas, a consumer is a method that consumes some value (as in method argument), and does some operations on them. So a Consumer is any method which takes arguments and returns nothing.
+
+* Supplier : 
+For example, every reference to a getter method is a supplier.
+
+public class MyClass {
+	private Integer count;
+
+	public Integer getCount() {
+		return this.count;
+	}
+}
+
+* Consumer : 
+For example, every reference to a setter method is consumer:
+
+public class MyClass {
+	private Integer count;
+
+	public void setCount(Integer count){
+		this.count = count;
+	}
+}
+
+## Predicate and BiPredicate
+
+Predicate is a functional interface in Java that accepts exactly one input and can return a boolean value. Before going into it, we first need to understand the Functional Interface.
+
+Example : 
+
+Predicate<Employee> maleAndAgeGreaterThan25 =
+                employee -> Gender.MALE.equals(employee.getGender()) 
+                    && employee.getAge() > 25;
+
+BiPredicate is a functional interface in Java that accepts two inputs and can return a boolean value. It is similar to the Predicate interface. The only difference is that it takes two inputs instead of one.
+
+Example : 
+
+BiPredicate<Integer, Integer> isDivisible = (a, b) -> a % b == 0;
+
+## Function and BiFunction
+
+
+
+## UnaryOperator and BinaryOperator
+## Using Java Streams with Collections.
 # Serialization
 # ObjectOutputStream and ObjectInputStream.
 # Object Graphs.
@@ -1088,312 +1183,3 @@ In other words, IO streams in java help to read the data from an input stream su
 # Synchronization.
 # Locks.
 # Thread Interaction.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-The File class is an abstract representation of file and directory pathname. A pathname can be either absolute or relative.
-
-The File class have several methods for working with directories and files such as creating new directories or files, deleting and renaming directories or files, listing the contents of a directory etc.
-
-Fields
-Modifier	Type	Field	Description
-static	String	pathSeparator	It is system-dependent path-separator character, represented as a [string](https://www.javatpoint.com/java-string) for convenience.
-static	char	pathSeparatorChar	It is system-dependent path-separator character.
-static	String	separator	It is system-dependent default name-separator character, represented as a string for convenience.
-static	char	separatorChar	It is system-dependent default name-separator character.
-[Constructors](https://www.javatpoint.com/java-constructor)
-Constructor	Description
-File(File parent, String child)	It creates a new File instance from a parent abstract pathname and a child pathname string.
-File(String pathname)	It creates a new File instance by converting the given pathname string into an abstract pathname.
-File(String parent, String child)	It creates a new File instance from a parent pathname string and a child pathname string.
-File(URI uri)	It creates a new File instance by converting the given file: URI into an abstract pathname.
-Useful Methods
-Modifier and Type	Method	Description
-static File	createTempFile(String prefix, String suffix)	It creates an empty file in the default temporary-file directory, using the given prefix and suffix to generate its name.
-boolean	createNewFile()	It atomically creates a new, empty file named by this abstract pathname if and only if a file with this name does not yet exist.
-boolean	canWrite()	It tests whether the application can modify the file denoted by this abstract pathname.String[]
-boolean	canExecute()	It tests whether the application can execute the file denoted by this abstract pathname.
-boolean	canRead()	It tests whether the application can read the file denoted by this abstract pathname.
-boolean	isAbsolute()	It tests whether this abstract pathname is absolute.
-boolean	isDirectory()	It tests whether the file denoted by this abstract pathname is a directory.
-boolean	isFile()	It tests whether the file denoted by this abstract pathname is a normal file.
-String	getName()	It returns the name of the file or directory denoted by this abstract pathname.
-String	getParent()	It returns the pathname string of this abstract pathname's parent, or null if this pathname does not name a parent directory.
-Path	toPath()	It returns a java.nio.file.Path object constructed from the this abstract path.
-URI	toURI()	It constructs a file: URI that represents this abstract pathname.
-File[]	listFiles()	It returns an [array](https://www.javatpoint.com/array-in-java) of abstract pathnames denoting the files in the directory denoted by this abstract pathname
-long	getFreeSpace()	It returns the number of unallocated bytes in the partition named by this abstract path name.
-String[]	list(FilenameFilter filter)	It returns an array of strings naming the files and directories in the directory denoted by this abstract pathname that satisfy the specified filter.
-boolean	mkdir()	It creates the directory named by this abstract pathname.
