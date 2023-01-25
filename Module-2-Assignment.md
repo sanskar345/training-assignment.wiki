@@ -1301,14 +1301,95 @@ In other words, we can say that when we serialize any object and if it contains 
 For serializing the object, we call the writeObject() method of ObjectOutputStream class, and for deserialization we call the readObject() method of ObjectInputStream class. We must have to implement the Serializable interface for serializing the object.
 
 # Inner Classes
-# Regular Inner Classes
-# Method-Local Inner Class
-# Anonymous Inner Class
-# Static Inner Class
+## Regular Inner Classes
+
+Java inner class or nested class is a class that is declared inside the class or interface.
+
+We use inner classes to logically group classes and interfaces in one place to be more readable and maintainable.
+
+Additionally, it can access all the members of the outer class, including private data members and methods.
+
+* Syntax of Inner class -- 
+class Java_Outer_class{  
+ //code  
+ class Java_Inner_class{  
+  //code  
+ }  
+}  
+
+## Method-Local Inner Class
+
+A class i.e., created inside a method, is called local inner class in java. Local Inner Classes are the inner classes that are defined inside a block. Generally, this block is a method body. Sometimes this block can be a for loop, or an if clause. Local Inner classes are not a member of any enclosing classes. They belong to the block they are defined within, due to which local inner classes cannot have any access modifiers associated with them. However, they can be marked as final or abstract. These classes have access to the fields of the class enclosing it.
+
+If you want to invoke the methods of the local inner class, you must instantiate this class inside the method.
+
+Java local inner class example
+LocalInner1.java
+
+public class localInner1{  
+ private int data=30;//instance variable  
+ void display(){  
+  class Local{  
+   void msg(){System.out.println(data);}  
+  }  
+  Local l=new Local();  
+  l.msg();  
+ }  
+ public static void main(String args[]){  
+  localInner1 obj=new localInner1();  
+  obj.display();  
+ }  
+}  
+
+## Anonymous Inner Class
+
+Java anonymous inner class is an inner class without a name and for which only a single object is created. An anonymous inner class can be useful when making an instance of an object with certain "extras" such as overloading methods of a class or interface, without having to actually subclass a class.
+
+In simple words, a class that has no name is known as an anonymous inner class in Java. It should be used if you have to override a method of class or interface. Java Anonymous inner class can be created in two ways:
+
+Class (may be abstract or concrete).
+Interface
+Java anonymous inner class example using class
+TestAnonymousInner.java
+
+abstract class Person{  
+  abstract void eat();  
+}  
+class TestAnonymousInner{  
+ public static void main(String args[]){  
+  Person p=new Person(){  
+  void eat(){System.out.println("nice fruits");}  
+  };  
+  p.eat();  
+ }  
+}  
+
+
+## Static Inner Class
+
+A static class is a class that is created inside a class, is called a static nested class in Java. It cannot access non-static data members and methods. It can be accessed by outer class name.
+
+It can access static data members of the outer class, including private.
+The static nested class cannot access non-static (instance) data members or
+Java static nested class example with instance method
+
+* Example -- 
+
+class TestOuter1{  
+  static int data=30;  
+  static class Inner{  
+   void msg(){System.out.println("data is "+data);}  
+  }  
+  public static void main(String args[]){  
+  TestOuter1.Inner obj=new TestOuter1.Inner();  
+  obj.msg();  
+  }  
+}  
+
 # Threads
-# Creating Threads and starting.
-# Thread States.
-# Sleep, notify, notifyAll, yield, join methods.
-# Synchronization.
-# Locks.
-# Thread Interaction.
+## Creating Threads and starting.
+## Thread States.
+## Sleep, notify, notifyAll, yield, join methods.
+## Synchronization.
+## Locks.
+## Thread Interaction.
