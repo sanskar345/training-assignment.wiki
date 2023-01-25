@@ -1457,12 +1457,44 @@ This method causes the currently executing thread to sleep for the specified num
 
 The join() method of a Thread instance is used to join the start of a thread’s execution to the end of another thread’s execution such that a thread does not start running until another thread ends. If join() is called on a Thread instance, the currently running thread will block until the Thread instance has finished executing. The join() method waits at most this many milliseconds for this thread to die. A timeout of 0 means to wait forever.
 
-###  The notify() method is defined in the Object class, which is Java's top-level class. It's used to wake up only one thread that's waiting for an object, and that thread then begins execution.
+###  The notify() : 
+method is defined in the Object class, which is Java's top-level class. It's used to wake up only one thread that's waiting for an object, and that thread then begins execution.
 
-### notifyAll(): The notifyAll() wakes up all threads that are waiting on this object's monitor.
+### notifyAll(): 
+The notifyAll() wakes up all threads that are waiting on this object's monitor.
 
 ## Synchronization.
 
+Synchronization in java is the capability to control the access of multiple threads to any shared resource. In the Multithreading concept, multiple threads try to access the shared resources at a time to produce inconsistent results. The synchronization is necessary for reliable communication between threads.
+
+### Why we use Synchronization
+
+* Synchronization helps in preventing thread interference.
+* Synchronization helps to prevent concurrency problems.
+* Types of Synchronization
+
+### Synchronization is classified into two types
+
+* Process Synchronization
+* Thread Synchronization
+
+Example - 
+
+Acess_modifiers synchronized return_type method_name (Method_Parameters) {
+}
 
 ## Locks.
+
+The Lock interface has been around since Java 1.5. It's defined inside the java.util.concurrent.lock package, and it provides extensive operations for locking.
+
+Refer to  - https://www.baeldung.com/java-concurrent-locks
+
 ## Thread Interaction.
+
+Inter-thread communication or Co-operation is all about allowing synchronized threads to communicate with each other.
+
+Cooperation (Inter-thread communication) is a mechanism in which a thread is paused running in its critical section and another thread is allowed to enter (or lock) in the same critical section to be executed.It is implemented by following methods of Object class:
+
+wait()
+notify()
+notifyAll()
