@@ -1388,8 +1388,81 @@ class TestOuter1{
 
 # Threads
 ## Creating Threads and starting.
+
+* 1) Java Thread Example by extending Thread class
+
+class Multi extends Thread{  
+public void run(){  
+System.out.println("thread is running...");  
+}  
+public static void main(String args[]){  
+Multi t1=new Multi();  
+t1.start();  
+ }  
+}  
+
+* 2) Java Thread Example by implementing Runnable interface
+
+class Multi3 implements Runnable{  
+public void run(){  
+System.out.println("thread is running...");  
+}  
+  
+public static void main(String args[]){  
+Multi3 m1=new Multi3();  
+Thread t1 =new Thread(m1);   // Using the constructor Thread(Runnable r)  
+t1.start();  
+ }  
+} 
+
+
+
 ## Thread States.
+
+A thread state. A thread can be in one of the following states:
+[NEW](https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.State.html#NEW)
+A thread that has not yet started is in this state.
+[RUNNABLE](https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.State.html#RUNNABLE)
+A thread executing in the Java virtual machine is in this state.
+[BLOCKED](https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.State.html#BLOCKED)
+A thread that is blocked waiting for a monitor lock is in this state.
+[WAITING](https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.State.html#WAITING)
+A thread that is waiting indefinitely for another thread to perform a particular action is in this state.
+[TIMED_WAITING](https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.State.html#TIMED_WAITING)
+A thread that is waiting for another thread to perform an action for up to a specified waiting time is in this state.
+[TERMINATED](https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.State.html#TERMINATED)
+A thread that has exited is in this state.
+A thread can be in only one state at a given point in time. These states are virtual machine states which do not reflect any operating system thread states.
+
 ## Sleep, notify, notifyAll, yield, join methods.
+
+### 1. yield() Method
+
+The yield() basically means that the thread is not doing anything particularly important and if any other threads or processes need to be run, they should run. Otherwise, the current thread will continue to run.
+
+Use of yield method: 
+
+* Whenever a thread calls java.lang.Thread.yield method gives hint to the thread scheduler that it is ready to pause its execution. The thread scheduler is free to ignore this hint.
+* If any thread executes the yield method, the thread scheduler checks if there is any thread with the same or high priority as this thread. If the processor finds any thread with higher or same priority then it will move the current thread to Ready/Runnable state and give the processor to another thread and if not – the current thread will keep executing.
+* Once a thread has executed the yield method and there are many threads with the same priority is waiting for the processor, then we can’t specify which thread will get the execution chance first.
+* The thread which executes the yield method will enter in the Runnable state from Running state.
+* Once a thread pauses its execution, we can’t specify when it will get a chance again it depends on the thread scheduler.
+* The underlying platform must provide support for preemptive scheduling if we are using the yield method.
+
+### 2. sleep() Method
+
+This method causes the currently executing thread to sleep for the specified number of milliseconds, subject to the precision and accuracy of system timers and schedulers. 
+
+### 3. join() Method
+
+The join() method of a Thread instance is used to join the start of a thread’s execution to the end of another thread’s execution such that a thread does not start running until another thread ends. If join() is called on a Thread instance, the currently running thread will block until the Thread instance has finished executing. The join() method waits at most this many milliseconds for this thread to die. A timeout of 0 means to wait forever.
+
+###  The notify() method is defined in the Object class, which is Java's top-level class. It's used to wake up only one thread that's waiting for an object, and that thread then begins execution.
+
+### notifyAll(): The notifyAll() wakes up all threads that are waiting on this object's monitor.
+
 ## Synchronization.
+
+
 ## Locks.
 ## Thread Interaction.
