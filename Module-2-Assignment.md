@@ -1252,9 +1252,54 @@ int even = number.stream().filter(x->x%2==0).reduce(0,(ans,i)-> ans+i);
 Here ans variable is assigned 0 as the initial value and i is added to it .
 
 # Serialization
-# ObjectOutputStream and ObjectInputStream.
-# Object Graphs.
-# Using writeObject and readObject.
+
+Serialization in Java is a mechanism of writing the state of an object into a byte-stream. It is mainly used in Hibernate, RMI, JPA, EJB and JMS technologies.
+
+The reverse operation of serialization is called deserialization where byte-stream is converted into an object. The serialization and deserialization process is platform-independent, it means you can serialize an object on one platform and deserialize it on a different platform.
+
+For serializing the object, we call the writeObject() method of ObjectOutputStream class, and for deserialization we call the readObject() method of ObjectInputStream class.
+
+We must have to implement the Serializable interface for serializing the object.
+
+## ObjectOutputStream and ObjectInputStream.
+
+### ObjectOutputStream class
+The ObjectOutputStream class is used to write primitive data types, and Java objects to an OutputStream. Only objects that support the java.io.Serializable interface can be written to streams.
+
+<html>
+<body>
+<!--StartFragment--><p style="user-select: text !important; color: rgb(51, 51, 51); font-family: inter-regular, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="font-family: inter-bold, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-weight: 700;">Constructor</strong></p>
+
+1) public ObjectOutputStream(OutputStream out) throws IOException {} | It creates an ObjectOutputStream that writes to the specified OutputStream.
+-- | --
+
+
+<p style="user-select: text !important; color: rgb(51, 51, 51); font-family: inter-regular, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="font-family: inter-bold, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-weight: 700;">Important Methods</strong></p><!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment-->
+
+Method | Description
+-- | --
+1) public final Object readObject() throws IOException, ClassNotFoundException{} | It reads an object from the input stream.
+2) public void close() throws IOException {} | It closes ObjectInputStream.
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Object Graphs.
+
+An Object Graph is the set of objects which will be serialized automatically, if the object which contains reference to them is serialized.
+In other words, we can say that when we serialize any object and if it contains any other object reference then JVM serializes the object and as well as its object references.
+
+## Using writeObject and readObject.
+
+For serializing the object, we call the writeObject() method of ObjectOutputStream class, and for deserialization we call the readObject() method of ObjectInputStream class. We must have to implement the Serializable interface for serializing the object.
+
 # Inner Classes
 # Regular Inner Classes
 # Method-Local Inner Class
