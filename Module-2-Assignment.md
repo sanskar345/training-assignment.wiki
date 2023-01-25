@@ -753,22 +753,317 @@ You can use the DateTimeFormatter class with the ofPattern() method in the same 
 <body>
 <!--StartFragment--><div id="main" class="wrapper single-page" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 10.8px; vertical-align: baseline; display: flex; flex-basis: auto; flex-grow: 1; background-color: var(--gfg-body-color-alternate)  !important; flex-direction: column !important; color: rgba(0, 0, 0, 0.84); font-family: Roboto, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div class="container-fluid bg-light" id="home-page" style="box-sizing: border-box; margin: 0px !important; padding: 0px; border: 0px; font-size: 10.8px; vertical-align: baseline; scroll-behavior: smooth; position: relative; width: 1012.8px; max-width: 100%; background-color: var(--gfg-body-color)  !important; line-height: 1.5 !important;"><div class="article-page_flex" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 10.8px; vertical-align: baseline; display: flex; flex-direction: row;"><div class="leftBar" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 10.8px; vertical-align: baseline; flex-basis: calc(55% + 2px); max-width: calc(55% + 2px); min-width: 50%;"><div class="article--viewer" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 10.8px; vertical-align: baseline; position: relative; z-index: 1; background-color: transparent; color: var(--color-black);"><div class="article--viewer_content" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 10.8px; vertical-align: baseline; text-align: left;"><div class="a-wrapper" style="box-sizing: border-box; margin: 40px 0px 0px; padding: 0px; border: 0px solid white; font-size: 10.8px; vertical-align: baseline; position: relative; border-radius: 16px;"><article class="content post-140172 post type-post status-publish format-standard hentry category-java tag-java-wrapper-class" id="post-140172" style="box-sizing: border-box; margin: 0px; padding: 40px; border: 0px; font-size: 10.8px; vertical-align: baseline; display: block; text-align: left !important; position: relative; font-family: var(--font-sofia);"><div class="text" style="box-sizing: border-box; margin: 10px 0px 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; letter-spacing: 0.015rem; line-height: 1.67; font-family: var(--font-din); color: var(--color-black);"><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: var(--color-black);">A Wrapper class is a class whose object wraps or contains primitive data types. When we create an object to a wrapper class, it contains a field and in this field, we can store primitive data types. In other words, we can wrap a primitive value into a wrapper class object.</p><p align="center" style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; text-align: center; color: var(--color-black);"><strong style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline;">Need of Wrapper Classes</strong></p><div id="GFG_AD_gfg_mobile_336x280" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline;"></div><ol style="box-sizing: border-box; margin: 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; list-style: outside decimal;"><li style="box-sizing: border-box; margin: 0px 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; text-align: left; line-height: 1.58;">They convert primitive data types into objects. Objects are needed if we wish to modify the arguments passed into a method (because primitive types are passed by value).</li><li style="box-sizing: border-box; margin: 0px 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; text-align: left; line-height: 1.58;">The classes in java.util package handles only objects and hence wrapper classes help in this case also.</li><li style="box-sizing: border-box; margin: 0px 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; text-align: left; line-height: 1.58;">Data structures in the Collection framework, such as<span> </span><a href="https://www.geeksforgeeks.org/arraylist-in-java/" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; outline: none; color: var(--color-gfg); text-decoration: underline; font-weight: 500; display: inline;">ArrayList</a><span> </span>and<span> </span><a href="https://www.geeksforgeeks.org/vector-vs-arraylist-java/" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; outline: none; color: var(--color-gfg); text-decoration: underline; font-weight: 500; display: inline;">Vector</a>, store only objects (reference types) and not primitive types.</li><li style="box-sizing: border-box; margin: 0px 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; text-align: left; line-height: 1.58;">An object is needed to support synchronization in multithreading.</li></ol><p align="center" style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; text-align: center; color: var(--color-black);"><strong style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline;">Primitive Data types and their Corresponding Wrapper class</strong></p><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: var(--color-black);"><img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20200806191733/Wrapper-Class-in-Java.png" alt="Wrapper-Class-in-Java" class="aligncenter size-full wp-image-465504" srcset="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20200806191733/Wrapper-Class-in-Java.png 1000w, https://media.geeksforgeeks.org/wp-content/cdn-uploads/20200806191733/Wrapper-Class-in-Java-300x153.png 300w, https://media.geeksforgeeks.org/wp-content/cdn-uploads/20200806191733/Wrapper-Class-in-Java-768x392.png 768w, https://media.geeksforgeeks.org/wp-content/cdn-uploads/20200806191733/Wrapper-Class-in-Java-660x337.png 660w" sizes="(max-width: 1000px) 100vw, 1000px" style="box-sizing: border-box; margin: 0px auto !important; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; display: block; height: 300px !important; max-width: 100%; max-height: 300px !important; width: auto; object-fit: contain; cursor: pointer; float: unset !important;"></p><div id="_GFG_ABP_Incontent_728x90" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; text-align: center;"></div><div id="GFG_AD_Desktop_InContent_ATF_336x280" data-google-query-id="CMXvpMev4vwCFU4X1Qodrq0JeA" style="box-sizing: border-box; margin: 20px 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; min-height: 280px; text-align: center;"><div id="google_ads_iframe_/27823234/GFG_Desktop_PostContent_336x280_0__container__" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0pt none; font-size: 17px; vertical-align: baseline; width: 336px; height: 0px;"></div></div><p align="center" style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; text-align: center; color: var(--color-black);"><strong style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline;">
 
-## Creating Wrapper Objects.
 ## Autoboxing
+
+Autoboxing
+The automatic conversion of primitive data type into its corresponding wrapper class is known as autoboxing, for example, byte to Byte, char to Character, int to Integer, long to Long, float to Float, boolean to Boolean, double to Double, and short to Short.
+
+Since Java 5, we do not need to use the valueOf() method of wrapper classes to convert the primitive into objects.
+
+Wrapper class Example: Primitive to Wrapper
+
+//Java program to convert primitive into objects  
+//Autoboxing example of int to Integer  
+public class WrapperExample1{  
+public static void main(String args[]){  
+//Converting int into Integer  
+int a=20;  
+Integer i=Integer.valueOf(a);//converting int into Integer explicitly  
+Integer j=a;//autoboxing, now compiler will write Integer.valueOf(a) internally  
+  
+System.out.println(a+" "+i+" "+j);  
+}}  
+
 ## Wrapper Objects Conversion
+
+### Unboxing
+The automatic conversion of wrapper type into its corresponding primitive type is known as unboxing. It is the reverse process of autoboxing. Since Java 5, we do not need to use the intValue() method of wrapper classes to convert the wrapper type into primitives.
+
+Wrapper class Example: Wrapper to Primitive
+
+//Java program to convert object into primitives  
+//Unboxing example of Integer to int  
+public class WrapperExample2{    
+public static void main(String args[]){    
+//Converting Integer to int    
+Integer a=new Integer(3);    
+int i=a.intValue();//converting Integer to int explicitly  
+int j=a;//unboxing, now compiler will write a.intValue() internally    
+    
+System.out.println(a+" "+i+" "+j);    
+}}    
+
 # Garbage Collection
-# Java Memory Management Overview
+## Java Memory Management Overview
+
+Memory Management in Java
+In Java, memory management is the process of allocation and de-allocation of objects, called Memory management. Java does memory management automatically. Java uses an automatic memory management system called a garbage collector. Thus, we are not required to implement memory management logic in our application. Java memory management divides into two major parts:
+
+JVM Memory Structure
+Working of the Garbage Collector
+
+JVM creates various run time data areas in a heap. These areas are used during the program execution. The memory areas are destroyed when JVM exits, whereas the data areas are destroyed when the thread exits.
+
+Memory Management in Java
+Method Area
+Method Area is a part of the heap memory which is shared among all the threads. It creates when the JVM starts up. It is used to store class structure, superclass name, interface name, and constructors. The JVM stores the following kinds of information in the method area:
+
+A Fully qualified name of a type (ex: String)
+The type's modifiers
+Type's direct superclass name
+A structured list of the fully qualified names of super interfaces.
+Heap Area
+Heap stores the actual objects. It creates when the JVM starts up. The user can control the heap if needed. It can be of fixed or dynamic size. When you use a new keyword, the JVM creates an instance for the object in a heap. While the reference of that object stores in the stack. There exists only one heap for each running JVM process. When heap becomes full, the garbage is collected.
+
+* Garbage Collector Overview
+When a program executes in Java, it uses memory in different ways. The heap is a part of memory where objects live. It?s the only part of memory that involved in the garbage collection process. It is also known as garbage collectible heap. All the garbage collection makes sure that the heap has as much free space as possible. The function of the garbage collector is to find and delete the objects that cannot be reached.
+
 # Collections and Generics
-# HashCode and Equals methods.
-# Collections classes.
-# Comparator and Comparable interfaces.
-# Collections Sorting
-# Generics
+## HashCode and Equals methods.
+
+### equals() method
+
+In java equals() method is used to compare equality of two Objects. The equality can be compared in two ways:
+
+Shallow comparison: The default implementation of equals method is defined in Java.lang.Object class which simply checks if two Object references (say x and y) refer to the same Object. i.e. It checks if x == y. Since Object class has no data members that define its state, it is also known as shallow comparison.
+Deep Comparison: Suppose a class provides its own implementation of equals() method in order to compare the Objects of that class w.r.t state of the Objects. That means data members (i.e. fields) of Objects are to be compared with one another. Such Comparison based on data members is known as deep comparison.
+
+#### Hashcode()
+
+It returns the hashcode value as an Integer. Hashcode value is mostly used in hashing based collections like HashMap, HashSet, HashTable….etc. This method must be overridden in every class which overrides equals() method.
+Syntax :
+
+public int hashCode()
+
+// This method returns the hash code value 
+// for the object on which this method is invoked.
+The general contract of hashCode is:
+
+During the execution of the application, if hashCode() is invoked more than once on the same Object then it must consistently return the same Integer value, provided no information used in equals(Object) comparison on the Object is modified. It is not necessary that this Integer value to be remained same from one execution of the application to another execution of the same application.
+If two Objects are equal, according to the equals(Object) method, then hashCode() method must produce the same Integer on each of the two Objects.
+If two Objects are unequal, according to the equals(Object) method, It is not necessary the Integer value produced by hashCode() method on each of the two Objects will be distinct. It can be same but producing the distinct Integer on each of the two Objects is better for improving the performance of hashing based Collections like HashMap, HashTable…etc.
+Note: Equal objects must produce the same hash code as long as they are equal, however unequal objects need not produce distinct hash codes.
+
+## Collections classes.
+
+Java Collections framework comes with many implementation classes for the interfaces. Most common implementations are [ArrayList](https://www.digitalocean.com/community/tutorials/java-arraylist), [HashMap](https://www.digitalocean.com/community/tutorials/java-hashmap) and HashSet. Java 1.5 included Concurrent implementations; for example ConcurrentHashMap and CopyOnWriteArrayList. Usually Collection classes are not thread-safe and their iterator is fail-fast. In this section, we will learn about commonly used collection classes.
+
+1. HashSet Class
+[Java HashSet](https://www.digitalocean.com/community/tutorials/java-hashset) is the basic implementation the Set interface that is backed by a [HashMap](https://www.digitalocean.com/community/tutorials/java-hashmap). It makes no guarantees for iteration order of the set and permits the null element.
+
+This class offers constant time performance for basic operations (add, remove, contains and size), assuming the hash function disperses the elements properly among the buckets. We can set the initial capacity and load factor for this collection. The load factor is a measure of how full the hash map is allowed to get before its capacity is automatically increased.
+
+2. TreeSet Class
+A NavigableSet implementation based on a TreeMap. The elements are ordered using their natural ordering, or by a Comparator provided at set creation time, depending on which constructor is used.
+
+Refer: [Java Comparable Comparator](https://www.digitalocean.com/community/tutorials/comparable-and-comparator-in-java-example)
+
+This implementation provides guaranteed log(n) time cost for the basic operations (add, remove, and contains).
+
+Note that the ordering maintained by a set (whether or not an explicit comparator is provided) must be consistent with equals if it is to correctly implement the Set interface. (See Comparable or Comparator for a precise definition of consistent with equals.) This is so because the Set interface is defined in terms of the equals operation, but a TreeSet instance performs all element comparisons using its compareTo (or compare) method, so two elements that are deemed equal by this method are, from the standpoint of the set, equal.
+
+3. ArrayList Class
+[Java ArrayList](https://www.digitalocean.com/community/tutorials/java-arraylist) is the resizable-array implementation of the List interface. Implements all optional list operations, and permits all elements, including null. In addition to implementing the List interface, this class provides methods to manipulate the size of the array that is used internally to store the list. (This class is roughly equivalent to Vector, except that it is unsynchronized.)
+
+The size, isEmpty, get, set, iterator, and list iterator operations run in constant time. The add operation runs in amortized constant time, that is, adding n elements requires O(n) time. All of the other operations run in linear time (roughly speaking). The constant factor is low compared to that for the LinkedList implementation.
+
+Further reading: [Java ArrayList and Iterator](https://www.digitalocean.com/community/tutorials/copyonwritearraylist-java)
+
+4. LinkedList Class
+Doubly-linked list implementation of the List and Deque interfaces. Implements all optional list operations, and permits all elements (including null).
+
+All of the operations perform as expected for a doubly-linked list. Operations that index into the list will traverse the list from the start or the end, whichever is closer to the specified index.
+
+5. HashMap Class
+Hash table based implementation of the Map interface. This implementation provides all of the optional map operations and permits null values and the null key. HashMap class is roughly equivalent to Hashtable, except that it is unsynchronized and permits null. This class makes no guarantees for the order of the map.
+
+This implementation provides constant-time performance for the basic operations (get and put). It provides constructors to set initial capacity and load factor for the collection.
+
+Further Read: [HashMap vs ConcurrentHashMap](https://www.digitalocean.com/community/tutorials/concurrenthashmap-in-java)
+
+6. TreeMap Class
+A Red-Black tree based NavigableMap implementation. The map is sorted according to the natural ordering of its keys, or by a Comparator provided at map creation time, depending on which constructor is used.
+
+This implementation provides guaranteed log(n) time cost for the containsKey, get, put, and remove operations. Algorithms are adaptations of those in Cormen, Leiserson, and Rivest’s Introduction to Algorithms.
+
+Note that the ordering maintained by a TreeMap, like any sorted map, and whether or not an explicit comparator is provided, must be consistent with equals if this sorted map is to correctly implement the Map interface. (See Comparable or Comparator for a precise definition of consistent with equals.) This is so because the Map interface is defined in terms of the equals operation, but a sorted map performs all key comparisons using its compareTo (or compare) method, so two keys that are deemed equal by this method are, from the standpoint of the sorted map, equal. The behavior of a sorted map is well-defined even if its ordering is inconsistent with equals; it just fails to obey the general contract of the Map interface.
+
+7. PriorityQueue Class
+Queue processes its elements in FIFO order but sometimes we want elements to be processed based on their priority. We can use PriorityQueue in this case and we need to provide a Comparator implementation while instantiation the PriorityQueue. PriorityQueue doesn’t allow null values and it’s unbounded. For more details about this,
+
+## Comparator and Comparable interfaces.
+
+### Using Comparable Interface
+
+A comparable object is capable of comparing itself with another object. The class itself must implements the java.lang.Comparable interface to compare its instances. 
+Consider a Movie class that has members like, rating, name, year. Suppose we wish to sort a list of Movies based on year of release. We can implement the Comparable interface with the Movie class, and we override the method compareTo() of Comparable interface. 
+
+### Using Comparator
+
+Unlike Comparable, Comparator is external to the element type we are comparing. It’s a separate class. We create multiple separate classes (that implement Comparator) to compare by different members.
+Collections class has a second sort() method and it takes Comparator. The sort() method invokes the compare() to sort objects.
+To compare movies by Rating, we need to do 3 things : 
+ 
+
+Create a class that implements Comparator (and thus the compare() method that does the work previously done by compareTo()).
+Make an instance of the Comparator class.
+Call the overloaded sort() method, giving it both the list and the instance of the class that implements Comparator.
+
+## Collections Sorting
+
+java.util.Collections.sort() method is present in java.util.Collections class. It is used to sort the elements present in the specified [list](https://www.geeksforgeeks.org/list-interface-java-examples/) of Collection in ascending order. It works similar to [java.util.Arrays.sort()](https://www.geeksforgeeks.org/arrays-sort-in-java-with-examples/) method but it is better than as it can sort the elements of Array as well as linked list, queue and many more present in it.
+
+## Generics
+
+
+Generics means parameterized types. The idea is to allow type (Integer, String, … etc., and user-defined types) to be a parameter to methods, classes, and interfaces. Using Generics, it is possible to create classes that work with different data types. An entity such as class, interface, or method that operates on a parameterized type is a generic entity.
+
+Like C++, we use <> to specify parameter types in generic class creation. To create objects of a generic class, we use the following syntax. 
+
+// To create an instance of generic class 
+BaseType <Type> obj = new BaseType <Type>()
+Note: In Parameter type we can not use primitives like ‘int’,’char’ or ‘double’.
+
 # File IO
-# Understanding of various File related classes
-# Read/Write Files
-# Various IO Stream Classes and their usages.
-# Class Hierarchy of various File IO classes.
+## Understanding of various File related classes
+
+<html>
+<body>
+<!--StartFragment--><p style="user-select: text !important; color: rgb(51, 51, 51); font-family: inter-regular, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">The File class is an abstract representation of file and directory pathname. A pathname can be either absolute or relative.</p><p style="user-select: text !important; color: rgb(51, 51, 51); font-family: inter-regular, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">The File class have several methods for working with directories and files such as creating new directories or files, deleting and renaming directories or files, listing the contents of a directory etc.</p><h3 class="h3" style="line-height: 1.3em; font-weight: 400; font-family: erdana, helvetica, arial, sans-serif; color: rgb(97, 11, 75); font-size: 21px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Fields</h3>
+
+Modifier | Type | Field | Description
+-- | -- | -- | --
+static | String | pathSeparator | It is system-dependent path-separator character, represented as a string for convenience.
+static | char | pathSeparatorChar | It is system-dependent path-separator character.
+static | String | separator | It is system-dependent default name-separator character, represented as a string for convenience.
+static | char | separatorChar | It is system-dependent default name-separator character.
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Read/Write Files
+
+Create a File
+To create a file in Java, you can use the createNewFile() method. This method returns a boolean value: true if the file was successfully created, and false if the file already exists. Note that the method is enclosed in a try...catch block. This is necessary because it throws an IOException if an error occurs (if the file cannot be created for some reason):
+
+Example
+import java.io.File;  // Import the File class
+import java.io.IOException;  // Import the IOException class to handle errors
+
+public class CreateFile {
+  public static void main(String[] args) {
+    try {
+      File myObj = new File("filename.txt");
+      if (myObj.createNewFile()) {
+        System.out.println("File created: " + myObj.getName());
+      } else {
+        System.out.println("File already exists.");
+      }
+    } catch (IOException e) {
+      System.out.println("An error occurred.");
+      e.printStackTrace();
+    }
+  }
+}
+The output will be:
+
+File created: filename.txt
+
+[Run Example »](https://www.w3schools.com/java/showjava.asp?filename=demo_files_create)
+
+To create a file in a specific directory (requires permission), specify the path of the file and use double backslashes to escape the "\" character (for Windows). On Mac and Linux you can just write the path, like: /Users/name/filename.txt
+
+Example
+File myObj = new File("C:\\Users\\MyName\\filename.txt");
+[Run Example »](https://www.w3schools.com/java/showjava.asp?filename=demo_files_create2)
+
+Write To a File
+In the following example, we use the FileWriter class together with its write() method to write some text to the file we created in the example above. Note that when you are done writing to the file, you should close it with the close() method:
+
+Example
+import java.io.FileWriter;   // Import the FileWriter class
+import java.io.IOException;  // Import the IOException class to handle errors
+
+public class WriteToFile {
+  public static void main(String[] args) {
+    try {
+      FileWriter myWriter = new FileWriter("filename.txt");
+      myWriter.write("Files in Java might be tricky, but it is fun enough!");
+      myWriter.close();
+      System.out.println("Successfully wrote to the file.");
+    } catch (IOException e) {
+      System.out.println("An error occurred.");
+      e.printStackTrace();
+    }
+  }
+}
+The output will be:
+
+Successfully wrote to the file.
+
+
+
+Program to read from a file using BufferedReader class
+import java. Io *;
+class ReadTest
+{
+  public static void main(String[] args)
+  {
+    try
+    {
+      File fl = new File("d:/myfile.txt");
+      BufferedReader br = new BufferedReader(new FileReader(fl)) ;
+      String str;
+      while ((str=br.readLine())!=null)
+      {
+        System.out.println(str);
+      }
+      br.close();
+      fl.close();
+    }
+    catch(IOException  e) { 
+      e.printStackTrace(); 
+    }
+  }
+}
+Copy
+Program to write to a File using FileWriter class
+import java. Io *;
+class WriteTest
+{
+ public static void main(String[] args)
+ {
+  try
+  {
+   File fl = new File("d:/myfile.txt");
+   String str="Write this string to my file";
+   FileWriter fw = new FileWriter(fl) ;
+   fw.write(str);
+   fw.close();
+   fl.close();
+  }
+  catch (IOException  e)
+  { e.printStackTrace(); }
+ }
+}
+
+## Various IO Stream Classes and their usages.
+
+Before understanding IO streams, let us discuss streams. A Stream is also a sequence of data. It is neither a data structure nor it stores data. Take an example of a river stream, where water flows from source to destination. Similarly, these are data streams; data flows through one point to another.
+
+To handle these sequences, we introduce a term called IO streams.
+
+The java.io package helps the user to perform all types of input-output operations. Java IO package is primarily focused on input-output files, network streams, internal memory buffers, etc. Data is read and written from Java IO's InputStream and OutputStream classes.
+
+In other words, IO streams in java help to read the data from an input stream such as a file and write the data into an output stream such as the standard display or a file again. It represents source as input and destination as output. It can handle all types of data, from primitive values to advanced objects.
+
+## Class Hierarchy of various File IO classes.
+
+![](https://static.javatpoint.com/java/javaio/images/java-outputstream.png)
+
+![](https://static.javatpoint.com/java/javaio/images/java-inputstream.png)
+
 # Java Stream API
 # Lambda Expressions
 # Functional Interfaces
@@ -1068,3 +1363,37 @@ You can use the DateTimeFormatter class with the ofPattern() method in the same 
 
 
 
+The File class is an abstract representation of file and directory pathname. A pathname can be either absolute or relative.
+
+The File class have several methods for working with directories and files such as creating new directories or files, deleting and renaming directories or files, listing the contents of a directory etc.
+
+Fields
+Modifier	Type	Field	Description
+static	String	pathSeparator	It is system-dependent path-separator character, represented as a [string](https://www.javatpoint.com/java-string) for convenience.
+static	char	pathSeparatorChar	It is system-dependent path-separator character.
+static	String	separator	It is system-dependent default name-separator character, represented as a string for convenience.
+static	char	separatorChar	It is system-dependent default name-separator character.
+[Constructors](https://www.javatpoint.com/java-constructor)
+Constructor	Description
+File(File parent, String child)	It creates a new File instance from a parent abstract pathname and a child pathname string.
+File(String pathname)	It creates a new File instance by converting the given pathname string into an abstract pathname.
+File(String parent, String child)	It creates a new File instance from a parent pathname string and a child pathname string.
+File(URI uri)	It creates a new File instance by converting the given file: URI into an abstract pathname.
+Useful Methods
+Modifier and Type	Method	Description
+static File	createTempFile(String prefix, String suffix)	It creates an empty file in the default temporary-file directory, using the given prefix and suffix to generate its name.
+boolean	createNewFile()	It atomically creates a new, empty file named by this abstract pathname if and only if a file with this name does not yet exist.
+boolean	canWrite()	It tests whether the application can modify the file denoted by this abstract pathname.String[]
+boolean	canExecute()	It tests whether the application can execute the file denoted by this abstract pathname.
+boolean	canRead()	It tests whether the application can read the file denoted by this abstract pathname.
+boolean	isAbsolute()	It tests whether this abstract pathname is absolute.
+boolean	isDirectory()	It tests whether the file denoted by this abstract pathname is a directory.
+boolean	isFile()	It tests whether the file denoted by this abstract pathname is a normal file.
+String	getName()	It returns the name of the file or directory denoted by this abstract pathname.
+String	getParent()	It returns the pathname string of this abstract pathname's parent, or null if this pathname does not name a parent directory.
+Path	toPath()	It returns a java.nio.file.Path object constructed from the this abstract path.
+URI	toURI()	It constructs a file: URI that represents this abstract pathname.
+File[]	listFiles()	It returns an [array](https://www.javatpoint.com/array-in-java) of abstract pathnames denoting the files in the directory denoted by this abstract pathname
+long	getFreeSpace()	It returns the number of unallocated bytes in the partition named by this abstract path name.
+String[]	list(FilenameFilter filter)	It returns an array of strings naming the files and directories in the directory denoted by this abstract pathname that satisfy the specified filter.
+boolean	mkdir()	It creates the directory named by this abstract pathname.
