@@ -530,17 +530,191 @@ first is the label for first outermost for loop and continue first cause the loo
 second is the label for second outermost for loop and continue second cause the loop to break the loop.
 
 # Exceptions
-# Using Try-Catch and Try-with-Resource
-# Finally
-# Exception Hierarchy
-# Creating a custom Exception
+## Using Try-Catch and Try-with-Resource
+
+The try statement allows you to define a block of code to be tested for errors while it is being executed.
+
+The catch statement allows you to define a block of code to be executed, if an error occurs in the try block.
+
+The try and catch keywords come in pairs:
+
+Syntax
+try {
+  //  Block of code to try
+}
+catch(Exception e) {
+  //  Block of code to handle errors
+}
+
+* The throw keyword
+The throw statement allows you to create a custom error.
+
+The throw statement is used together with an exception type. There are many exception types available in Java: ArithmeticException, FileNotFoundException, ArrayIndexOutOfBoundsException, SecurityException, etc:
+
+Example
+Throw an exception if age is below 18 (print "Access denied"). If age is 18 or older, print "Access granted":
+
+public class Main {
+  static void checkAge(int age) {
+    if (age < 18) {
+      throw new ArithmeticException("Access denied - You must be at least 18 years old.");
+    }
+    else {
+      System.out.println("Access granted - You are old enough!");
+    }
+  }
+
+  public static void main(String[] args) {
+    checkAge(15); // Set age to 15 (which is below 18...)
+  }
+}
+
+
+
+## Finally
+
+Finally
+The finally statement lets you execute code, after try...catch, regardless of the result:
+
+Example
+public class Main {
+  public static void main(String[] args) {
+    try {
+      int[] myNumbers = {1, 2, 3};
+      System.out.println(myNumbers[10]);
+    } catch (Exception e) {
+      System.out.println("Something went wrong.");
+    } finally {
+      System.out.println("The 'try catch' is finished.");
+    }
+  }
+}
+
+## Exception Hierarchy
+
+![](https://static.javatpoint.com/core/images/hierarchy-of-exception-handling.png)
+
+## Creating a custom Exception
+
+// class representing custom exception  
+class InvalidAgeException  extends Exception  
+{  
+    public InvalidAgeException (String str)  
+    {  
+        // calling the constructor of parent Exception  
+        super(str);  
+    }  
+}  
+    
+// class that uses custom exception InvalidAgeException  
+public class TestCustomException1  
+{  
+  
+    // method to check the age  
+    static void validate (int age) throws InvalidAgeException{    
+       if(age < 18){  
+  
+        // throw an object of user defined exception  
+        throw new InvalidAgeException("age is not valid to vote");    
+    }  
+       else {   
+        System.out.println("welcome to vote");   
+        }   
+     }    
+  
+    // main method  
+    public static void main(String args[])  
+    {  
+        try  
+        {  
+            // calling the method   
+            validate(13);  
+        }  
+        catch (InvalidAgeException ex)  
+        {  
+            System.out.println("Caught the exception");  
+    
+            // printing the message from InvalidAgeException object  
+            System.out.println("Exception occured: " + ex);  
+        }  
+  
+        System.out.println("rest of the code...");    
+    }  
+}  
+
 # Strings
-# String, StringBuilder and StringBuffer.
-# String manipulation and various methods on String class.
-# String and Memory
+## String, StringBuilder and StringBuffer.
+
+In [Java](https://www.javatpoint.com/java-tutorial), string is basically an object that represents sequence of char values. An [array](https://www.javatpoint.com/array-in-java) of characters works same as Java string.
+
+String s="javatpoint";  
+
+Java String class provides a lot of methods to perform operations on strings such as compare(), concat(), equals(), split(), length(), replace(), compareTo(), intern(), substring() etc.
+
+## String manipulation and various methods on String class.
+
+<html>
+<body>
+<!--StartFragment--><p style="user-select: text !important; color: rgb(51, 51, 51); font-family: inter-regular, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: justify; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">The java.lang.String class provides many useful methods to perform operations on sequence of char values.</p>
+
+No. | Method | Description
+-- | -- | --
+1 | char charAt(int index) | It returns char value for the particular index
+2 | int length() | It returns string length
+3 | static String format(String format, Object... args) | It returns a formatted string.
+4 | static String format(Locale l, String format, Object... args) | It returns formatted string with given locale.
+5 | String substring(int beginIndex) | It returns substring for given begin index.
+6 | String substring(int beginIndex, int endIndex) | It returns substring for given begin index and end index.
+7 | boolean contains(CharSequence s) | It returns true or false after matching the sequence of char value.
+8 | static String join(CharSequence delimiter, CharSequence... elements) | It returns a joined string.
+9 | static String join(CharSequence delimiter, Iterable<? extends CharSequence> elements) | It returns a joined string.
+10 | boolean equals(Object another) | It checks the equality of string with the given object.
+11 | boolean isEmpty() | It checks if string is empty.
+12 | String concat(String str) | It concatenates the specified string.
+13 | String replace(char old, char new) | It replaces all occurrences of the specified char value.
+14 | String replace(CharSequence old, CharSequence new) | It replaces all occurrences of the specified CharSequence.
+15 | static String equalsIgnoreCase(String another) | It compares another string. It doesn't check case.
+16 | String[] split(String regex) | It returns a split string matching regex.
+17 | String[] split(String regex, int limit) | It returns a split string matching regex and limit.
+18 | String intern() | It returns an interned string.
+19 | int indexOf(int ch) | It returns the specified char value index.
+20 | int indexOf(int ch, int fromIndex) | It returns the specified char value index starting with given index.
+21 | int indexOf(String substring) | It returns the specified substring index.
+22 | int indexOf(String substring, int fromIndex) | It returns the specified substring index starting with given index.
+23 | String toLowerCase() | It returns a string in lowercase.
+24 | String toLowerCase(Locale l) | It returns a string in lowercase using specified locale.
+25 | String toUpperCase() | It returns a string in uppercase.
+26 | String toUpperCase(Locale l) | It returns a string in uppercase using specified locale.
+27 | String trim() | It removes beginning and ending spaces of this string.
+28 | static String valueOf(int value) | It converts given type into string. It is an overloaded method.
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+## String and Memory
+
+<html>
+<body>
+<!--StartFragment--><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;">Let’s have a look to the concept with a java program and visualize the actual JVM memory Structure:</p><div class="responsive-tabs-wrapper" style="box-sizing: border-box; margin: 0px 0px 20px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; clear: both; zoom: 1; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div class="responsive-tabs responsive-tabs--enabled" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline;"><ul class="responsive-tabs__list" role="tablist" style="box-sizing: border-box; margin: 20px 0px 0px; padding: 0px; border: 0px; font-size: 18px; vertical-align: baseline; list-style: none; line-height: 18px;"><li class="responsive-tabs__list__item responsive-tabs__list__item--active" id="tablist1-tab1" aria-controls="tablist1-panel1" role="tab" tabindex="0" style="box-sizing: border-box; margin: 1px 6px 0px 0px; padding: 10px 8px; border-top: 1px solid rgb(221, 221, 221); border-right: 1px solid rgb(221, 221, 221); border-bottom: none rgb(221, 221, 221); border-left: 1px solid rgb(221, 221, 221); border-image: initial; font-size: 18px; vertical-align: baseline; display: inline; cursor: pointer; background: var(--gfg-tint-color); border-top-left-radius: 3px; border-top-right-radius: 3px; color: var(--gfg-green-white); line-height: 19px; text-transform: inherit; white-space: nowrap; float: left; user-select: none; position: relative; top: 1px;">Java</li></ul><div class="tabcontent responsive-tabs__panel responsive-tabs__panel--active" aria-hidden="false" role="tabpanel" aria-labelledby="tablist1-tab1" id="tablist1-panel1" style="box-sizing: border-box; margin: 0px; padding: 0px 5px; border: 1px solid rgb(221, 221, 221); font-size: 17px; vertical-align: baseline; background: var(--gfg-tint-color); border-radius: 0px; clear: left; overflow-wrap: break-word;"><div class="code-block" style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; display: flex; flex-direction: row;"><div class="code-gutter" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; flex-flow: column; width: 40px;"><div class="editor-buttons-container" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; bottom: 0px; left: 0px; position: sticky; top: 120px; width: 40px;"><div class="editor-buttons" style="box-sizing: border-box; margin: 0px; padding: 6px 0px 0px; border: 0px; font-size: 17px; vertical-align: baseline; position: sticky; align-items: center; display: flex; flex-flow: column; top: 0px; width: 40px; z-index: 1;"><div class="editor-buttons-div" title="Run and Edit" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline;"><i id="copy-code-button" title="Copy Code" class="gfg-icon gfg-icon_copy code-sidebar-button padding-2px copy-code-button" style="box-sizing: border-box; margin: 5px 0px 0px; padding: 0.15em; border: 0px; font-size: 17px; vertical-align: baseline; display: inline-block; border-radius: 50%; box-shadow: 0px 0px 2px 1px var(--gfg-head-shadow); background: var(--gfg-body-color); cursor: pointer; color: var(--color-black); line-height: 23px !important; height: 34px !important; width: 34px !important;"></i><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; line-height: inherit; color: var(--color-black);"><i id="run-and-edit-button" title="Edit Code" lang="java" class="gfg-icon gfg-icon_edit_1 padding-2px code-sidebar-button" style="box-sizing: border-box; margin: 5px 0px 0px; padding: 0.15em; border: 0px; font-size: 17px; vertical-align: baseline; display: inline-block; border-radius: 50%; box-shadow: 0px 0px 2px 1px var(--gfg-head-shadow); background: var(--gfg-body-color); cursor: pointer; color: var(--color-black); line-height: 23px !important; height: 34px !important; width: 34px !important;"></i></p><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; line-height: inherit; color: var(--color-black);"><i id="run-code-button" lang="java" title="Run Code and See Output" class="gfg-icon gfg-icon_play padding-2px code-sidebar-button" style="box-sizing: border-box; margin: 5px 0px 0px; padding: 0.15em; border: 0px; font-size: 17px; vertical-align: baseline; display: inline-block; border-radius: 50%; box-shadow: 0px 0px 2px 1px var(--gfg-head-shadow); background: var(--gfg-body-color); cursor: pointer; color: var(--color-black); line-height: 23px !important; height: 34px !important; width: 34px !important;"></i></p><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; line-height: inherit; color: var(--color-black);"><i title="Light Mode" class="gfg-icon padding-2px code-sidebar-button light-editor-button gfg-icon_light-toggle" style="box-sizing: border-box; margin: 5px 0px 0px; padding: 0.15em; border: 0px; font-size: 17px; vertical-align: baseline; display: inline-block; border-radius: 50%; box-shadow: 0px 0px 2px 1px var(--gfg-head-shadow); background: var(--gfg-body-color); cursor: pointer; color: var(--color-black); line-height: 23px !important; height: 34px !important; width: 34px !important;"></i></p></div></div></div></div><div class="code-container" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; flex: 1 1 0%; min-width: 0px; overflow-y: hidden; width: 381.175px;"><div id="highlighter_616160" class="syntaxhighlighter nogutter night" style="box-sizing: border-box; margin: 1em 0px !important; padding: 0px; border: 0px; font-size: 1em !important; vertical-align: baseline; width: 381.175px; position: relative !important; overflow: auto !important; background-color: rgb(39, 40, 34) !important;">
+
+import java.io.*;  class GFG {    public static void main(String[] args)    {                  // String created using String literal        String s1 = "TAT";         String s2 = "TAT";                  // String created using 'new' keyword        String s3 = new String("TAT");         String s4 = new String("TAT");                System.out.println(s1);        System.out.println(s2);        System.out.println(s3);        System.out.println(s4);    }}
+--
+
+
+</div></div></div></div></div></div><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;"> </p><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;"><strong style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline;">Output:</strong></p><pre style="box-sizing: border-box; margin: 0px 0px 10px; padding: 20px; border: 0px; font-size: 12pt; vertical-align: baseline; background-color: var(--gfg-grey-bg); border-radius: 10px; color: rgb(255, 255, 255); font-family: Consolas, monospace; overflow: auto; white-space: pre-wrap; overflow-wrap: break-word; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">TAT
+TAT
+TAT
+TAT</pre><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;">The below figure illustrates the storage of String :</p><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><img src="https://media.geeksforgeeks.org/wp-content/uploads/20200820073435/JVMMemoryArea2.png" alt="Storage of String in Java" style="box-sizing: border-box; margin: 0px 0px 15px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; max-width: 100%; max-height: 300px; height: 300px; width: auto; object-fit: contain; cursor: -webkit-zoom-in !important;"></p><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;">Here in the above figure, the String is stored in String constant pool. String object reference variables are stored in the stack area under the method main( ). As main( ) is having some space in the stack area.</p><p style="box-sizing: border-box; margin: 0px 0px 10px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; user-select: text !important; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;"><strong style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline;">Note:</strong></p><ul style="box-sizing: border-box; margin: 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; list-style: outside disc; display: flex; flex-direction: column; color: rgb(255, 255, 255); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(19, 20, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><li style="box-sizing: border-box; margin: 0px 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; text-align: justify; line-height: 1.58; color: var(--color-black);">All objects in Java are stored in the heap. The reference variable to the object stored in the stack area or they can be contained in other objects which puts them in the heap area also.</li><li style="box-sizing: border-box; margin: 0px 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; text-align: justify; line-height: 1.58; color: var(--color-black);">The string is passed by reference by java.</li><li style="box-sizing: border-box; margin: 0px 0px 0px 24px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; text-align: justify; line-height: 1.58; color: var(--color-black);">A string reference variable is not a reference itself. It is a variable that stores a reference (memory address).</li></ul><!--EndFragment-->
+</body>
+</html>
+
 # Dates
-# Working with Dates, TimeZone
-# Date Parsing, Conversion
+## Working with Dates, TimeZone
+
+
+
+## Date Parsing, Conversion
 # Wrapper Classes
 # Using Wrapper Classes.
 # Creating Wrapper Objects.
@@ -583,3 +757,34 @@ second is the label for second outermost for loop and continue second cause the 
 # Synchronization.
 # Locks.
 # Thread Interaction.
+The java.lang.String class provides many useful methods to perform operations on sequence of char values.
+
+No.	Method	Description
+1	[char charAt(int index)](https://www.javatpoint.com/java-string-charat)	It returns char value for the particular index
+2	[int length()](https://www.javatpoint.com/java-string-length)	It returns string length
+3	[static String format(String format, Object... args)](https://www.javatpoint.com/java-string-format)	It returns a formatted string.
+4	[static String format(Locale l, String format, Object... args)](https://www.javatpoint.com/java-string-format)	It returns formatted string with given locale.
+5	[String substring(int beginIndex)](https://www.javatpoint.com/java-string-substring)	It returns substring for given begin index.
+6	[String substring(int beginIndex, int endIndex)](https://www.javatpoint.com/java-string-substring)	It returns substring for given begin index and end index.
+7	[boolean contains(CharSequence s)](https://www.javatpoint.com/java-string-contains)	It returns true or false after matching the sequence of char value.
+8	[static String join(CharSequence delimiter, CharSequence... elements)](https://www.javatpoint.com/java-string-join)	It returns a joined string.
+9	[static String join(CharSequence delimiter, Iterable<? extends CharSequence> elements)](https://www.javatpoint.com/java-string-join)	It returns a joined string.
+10	[boolean equals(Object another)](https://www.javatpoint.com/java-string-equals)	It checks the equality of string with the given object.
+11	[boolean isEmpty()](https://www.javatpoint.com/java-string-isempty)	It checks if string is empty.
+12	[String concat(String str)](https://www.javatpoint.com/java-string-concat)	It concatenates the specified string.
+13	[String replace(char old, char new)](https://www.javatpoint.com/java-string-replace)	It replaces all occurrences of the specified char value.
+14	[String replace(CharSequence old, CharSequence new)](https://www.javatpoint.com/java-string-replace)	It replaces all occurrences of the specified CharSequence.
+15	[static String equalsIgnoreCase(String another)](https://www.javatpoint.com/java-string-equalsignorecase)	It compares another string. It doesn't check case.
+16	[String[] split(String regex)](https://www.javatpoint.com/java-string-split)	It returns a split string matching regex.
+17	[String[] split(String regex, int limit)](https://www.javatpoint.com/java-string-split)	It returns a split string matching regex and limit.
+18	[String intern()](https://www.javatpoint.com/java-string-intern)	It returns an interned string.
+19	[int indexOf(int ch)](https://www.javatpoint.com/java-string-indexof)	It returns the specified char value index.
+20	[int indexOf(int ch, int fromIndex)](https://www.javatpoint.com/java-string-indexof)	It returns the specified char value index starting with given index.
+21	[int indexOf(String substring)](https://www.javatpoint.com/java-string-indexof)	It returns the specified substring index.
+22	[int indexOf(String substring, int fromIndex)](https://www.javatpoint.com/java-string-indexof)	It returns the specified substring index starting with given index.
+23	[String toLowerCase()](https://www.javatpoint.com/java-string-tolowercase)	It returns a string in lowercase.
+24	[String toLowerCase(Locale l)](https://www.javatpoint.com/java-string-tolowercase)	It returns a string in lowercase using specified locale.
+25	[String toUpperCase()](https://www.javatpoint.com/java-string-touppercase)	It returns a string in uppercase.
+26	[String toUpperCase(Locale l)](https://www.javatpoint.com/java-string-touppercase)	It returns a string in uppercase using specified locale.
+27	[String trim()](https://www.javatpoint.com/java-string-trim)	It removes beginning and ending spaces of this string.
+28	[static String valueOf(int value)](https://www.javatpoint.com/java-string-valueof)	It converts given type into string. It is an overloaded method.
