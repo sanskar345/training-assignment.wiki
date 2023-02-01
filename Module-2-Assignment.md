@@ -153,13 +153,21 @@ There are four types of Java access modifiers:
 
 ##  Initialization Blocks
 
-In order to perform any operations while assigning values to an instance data member, an initializer block is used. In simpler terms, the initializer block is used to declare/initialize the common part of various constructors of a class. It runs every time whenever the object is created. 
 
-The initializer block contains the code that is always executed whenever an instance is created and it runs each time when an object of the class is created. There are 3 areas where we can use the initializer blocks:
+Instance Initializer block is used to initialize the instance data member. It run each time when object of the class is created.
+The initialization of the instance variable can be done directly but there can be performed extra operations while initializing the instance variable in the instance initializer block.
 
-* Constructors
-* Methods
-* Blocks 
+Rules for instance initializer block :
+
+*  The instance initializer block is created when instance of the class is created.
+*  The instance initializer block is invoked after the parent class constructor is invoked (i.e. after super() constructor call).
+*  The instance initializer block comes in the order in which they appear.
+
+```
+
+```
+
+
 Tip: If we want to execute some code once for all objects of a class then we will be using [Static Block in Java]
 
 ##  Arrays, Enums
@@ -300,10 +308,9 @@ class Subclass-name extends Superclass-name
 
 ### The types of Inheritance in Java.
 
-* Single-level inheritance
+* Single Inheritance
 * Multi-level Inheritance
 * Hierarchical Inheritance
-* Multiple Inheritance
 * Hybrid Inheritance
 
 ##  Polymorphism
