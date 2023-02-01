@@ -30,7 +30,7 @@ It is used for:
 
 ##  Declarations and Access Controls
 * Introduction
-In Java, creating a variable is also referred to as declaring a variable. To create a variable in Java, you must specify its type and name. This blog will talk about how declaration in Java works and the steps to create (declare) a variable and its different types such as Local variables, Instance variables. We will also learn constructors, Java access modifiers.
+In Java, creating a variable is also referred to as declaring a variable. To create a variable in Java, you must specify its type and name.
 
 * Source File Declaration:
 A Java file can have only one public class. If one source file contains a public class, the Java filename should be the public class name. Also, a Java source file can only have one package statement and unlimited import statements. The package statement (if any) must be the primary (non-comment) line during a source file and the import statements (if any) must come after the package and before the category declaration.
@@ -39,7 +39,7 @@ A Java file can have only one public class. If one source file contains a public
 Identifiers in Java can begin with a letter, an underscore, or a currency character. Other types of naming are not allowed. They can be of any length. Only in the case of JavaBeans methods, they must be named using CamelCase, and counting on the method’s purpose, must start with set, get, is, add, or remove. In Java, we have variables, methods, classes, packages, and interfaces as identifiers.
  
 * Local Variables:
-The scope of local variables will be only within the given method or class. These variables should be initialized during declaration. Access modifiers cannot be applied to local variables.
+The scope of local variables will be only within the given method or class. These variables should be initialized during declaration. 
 
 * Instance Variables:
 Instance variables are values that can be defined inside the class but outside the methods and begin to live when the class is defined.
@@ -50,7 +50,7 @@ It can be defined as a final.
 It cannot be defined as abstract and static.
 
 * Constructors:
-We use the constructor to create new objects. Each class is built by the compiler, even if we do not create a constructor defined in itself. constructors can take arguments, including methods and variable arguments. They must have the same name as the name of the class in which it is defined. They can be defined as public, protected, or private. Static cannot be defined because it has a responsibility to create objects. Since it cannot be overridden, it cannot be defined as final and abstract. When the constructor is overloaded, the compiler does not define the default constructor, so we have to define it. The constructor creation order is from bottom to top in the inheritance tree.
+We use the constructor to create new objects. Each class is built by the compiler, even if we do not create a constructor defined in itself. constructors can take arguments, including methods and variable arguments. They must have the same name as the name of the class in which it is defined. They can be defined as public, protected, or private. Static cannot be defined because it has a responsibility to create objects. Since it cannot be overridden, it cannot be defined as final and abstract. When the constructor is overloaded, the compiler does not define the default constructor, so we have to define it. The constructor creation order is from bottom to top in the inheritance tree .
 
 * Static:
 It allows invoking the variable and method that it defines without the need for any object. Abstract and static cannot be defined together, because the method presented as static can be called without creating objects and by giving parameters directly. The abstract is called to override a method. Abstract and static cannot be used together because static has different purposes in this respect.
@@ -75,7 +75,7 @@ Protected: Enables a variable, method, or constructor to be accessed by classes 
 Private: Prevents a variable, method, or constructor from being accessed only from within the class in which it is declared.
 Default: The default access occurs when none of the above access specifiers are specified. In such a case, the member is accessible within the package but not without the Java package.
 
-##  Declare Classes
+##  Declare Classes        
 
 Classes defined in the following way:
 
