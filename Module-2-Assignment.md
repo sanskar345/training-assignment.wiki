@@ -923,9 +923,34 @@ Generics means parameterized types. The idea is to allow type (Integer, String, 
 
 Like C++, we use <> to specify parameter types in generic class creation. To create objects of a generic class, we use the following syntax. 
 
-// To create an instance of generic class 
-BaseType <Type> obj = new BaseType <Type>()
-Note: In Parameter type we can not use primitives like ‘int’,’char’ or ‘double’.
+```
+// Java program to show working of user defined
+// Generic classes
+  
+// We use < > to specify Parameter type
+class Test<T> {
+    // An object of type T is declared
+    T obj;
+    Test(T obj) { this.obj = obj; } // constructor
+    public T getObject() { return this.obj; }
+}
+  
+// Driver class to test above
+class Main {
+    public static void main(String[] args)
+    {
+        // instance of Integer type
+        Test<Integer> iObj = new Test<Integer>(15);
+        System.out.println(iObj.getObject());
+  
+        // instance of String type
+        Test<String> sObj
+            = new Test<String>("GeeksForGeeks");
+        System.out.println(sObj.getObject());
+    }
+}
+
+```
 
 # File IO
 ## Understanding of various File related classes
