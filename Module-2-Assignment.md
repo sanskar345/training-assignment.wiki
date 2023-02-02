@@ -1501,11 +1501,6 @@ Synchronization in java is the capability to control the access of multiple thre
 * Synchronization helps to prevent concurrency problems.
 * Types of Synchronization
 
-### Synchronization is classified into two types
-
-* Process Synchronization
-* Thread Synchronization
-
 Example - 
 
 Acess_modifiers synchronized return_type method_name (Method_Parameters) {
