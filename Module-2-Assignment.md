@@ -90,6 +90,8 @@ class MyClass {
 
 ##  Declare Interfaces
 
+```
+
 Syntax:
 interface <interface_name>{  
       
@@ -98,9 +100,13 @@ interface <interface_name>{
     // by default.  
 }  
 
+```
+
 ##  Declare Class Members
 
 Example - 
+
+```
 
 public class Bicycle {
         
@@ -124,8 +130,10 @@ public class Bicycle {
     public int getID() {
         return id;
     }
-        ...
+        
 }
+
+```
 
 ##  Constructors, Destructors
 
@@ -167,11 +175,6 @@ Rules for instance initializer block :
 *  The instance initializer block is invoked after the parent class constructor is invoked (i.e. after super() constructor call).
 *  The instance initializer block comes in the order in which they appear.
 
-```
-
-```
-
-
 Tip: If we want to execute some code once for all objects of a class then we will be using [Static Block in Java]
 
 ##  Arrays, Enums
@@ -183,18 +186,21 @@ There are two types of array.
 * Multidimensional Array
 ### Single Dimensional Array in Java
 Syntax to Declare an Array in Java
-
+```
 dataType[] arr; (or)  
 dataType []arr; (or)  
 dataType arr[];  
 Instantiation of an Array in Java
 
 arrayRefVar=new datatype[size];  
+```
 ### Example of Java Array
-Let's see the simple example of java array, where we are going to declare, instantiate, initialize and traverse an array.
+Let's see the simple example of a java array, where we are going to declare, instantiate, initialize and traverse an array.
 
 //Java Program to illustrate how to declare, instantiate, initialize  
 //and traverse the Java array.  
+
+```
 class Testarray{  
 public static void main(String args[]){  
 int a[]=new int[5];//declaration and instantiation  
@@ -206,13 +212,15 @@ a[4]=50;
 //traversing array  
 for(int i=0;i<a.length;i++)//length is the property of array  
 System.out.println(a[i]);  
-}}  
+}} 
+
+``` 
 
 ### Multidimensional Array in Java
 In such case, data is stored in row and column based index (also known as matrix form).
 
 Syntax to Declare Multidimensional Array in Java
-
+```
 
 dataType[][] arrayRefVar; (or)  
 dataType [][]arrayRefVar; (or)  
@@ -232,9 +240,11 @@ arr[1][2]=6;
 arr[2][0]=7;  
 arr[2][1]=8;  
 arr[2][2]=9;  
+
+```
 ### Example of Multidimensional Java Array
 Let's see the simple example to declare, instantiate, initialize and print the 2Dimensional array.
-
+```
 //Java Program to illustrate the use of multidimensional array  
 class Testarray3{  
 public static void main(String args[]){  
@@ -248,7 +258,7 @@ for(int i=0;i<3;i++){
  System.out.println();  
 }  
 }}  
-
+```
 ## Enums
 
 An enum is a special "class" that represents a group of constants (unchangeable variables, like final variables).
@@ -256,15 +266,17 @@ An enum is a special "class" that represents a group of constants (unchangeable 
 To create an enum, use the enum keyword (instead of class or interface), and separate the constants with a comma. Note that they should be in uppercase letters:
 
 ### Example
+```
 enum Level {
   LOW,
   MEDIUM,
   HIGH
 }
+```
 You can access enum constants with the dot syntax:
-
+```
 Level myVar = Level.MEDIUM;
-
+```
 ##  Naming Conventions
 
 <html>
@@ -305,11 +317,12 @@ The idea behind inheritance in Java is that you can create new [classes](https:/
 Inheritance represents the IS-A relationship which is also known as a parent-child relationship.
 
 * The syntax of Java Inheritance -- 
+```
 class Subclass-name extends Superclass-name  
 {  
    //methods and fields  
 }  
-
+```
 ### The types of Inheritance in Java.
 
 * Single Inheritance
@@ -370,14 +383,14 @@ The instanceof in java is also known as type comparison operator because it comp
 
 Simple example of java instanceof
 Let's see the simple example of instance operator where it tests the current class.
-
+```
 class Simple1{  
  public static void main(String args[]){  
  Simple1 s=new Simple1();  
  System.out.println(s instanceof Simple1);//true  
  }  
 }  
-
+```
 ## Conditional
 
 ### Java Conditions and If Statements
@@ -434,26 +447,26 @@ Operator | Operation
 
 # Control Flow Statements
 ## For Loop
-
+```
 for (int i = 0; i < 5; i++) {
   System.out.println(i);
 }
-
+```
 ## Enhanced For Loop
-
+```
 for(data_type variable : array | collection){  
 //body of for-each loop  
 }  
-
+```
 ## While Loop
-
+```
 while (condition){    
 //code to be executed   
 I ncrement / decrement statement  
 }    
-
+```
 ## Switch
-
+```
 switch(expression) {
   case x:
     // code block
@@ -464,14 +477,14 @@ switch(expression) {
   default:
     // code block
 }
-
+```
 ## Do Loop
-
+```
 do{    
 //code to be executed / loop body  
 //update statement   
 }while (condition);  
-
+```
 ## Continue/Break
 
 * Java Break
@@ -482,26 +495,28 @@ The break statement can also be used to jump out of a loop.
 This example stops the loop when i is equal to 4:
 
 Example
+```
 for (int i = 0; i < 10; i++) {
   if (i == 4) {
     break;
   }
   System.out.println(i);
 }
-
+```
 * Java Continue
 The continue statement breaks one iteration (in the loop), if a specified condition occurs, and continues with the next iteration in the loop.
 
 This example skips the value of 4:
 
 Example
+```
 for (int i = 0; i < 10; i++) {
   if (i == 4) {
     continue;
   }
   System.out.println(i);
 }
-
+```
 ## Labelled/Unlabelled Statements
 
 Yes. Java supports labeled statements. You can put a label before a for statement and use the break/continue controls to jump to that label. 
@@ -509,7 +524,7 @@ Yes. Java supports labeled statements. You can put a label before a for statemen
 Example
 See the example below.
 
-[Live Demo](http://tpcg.io/MblYXv)
+```
 
 public class Tester {
    public static void main(String args[]) {
@@ -536,10 +551,11 @@ public class Tester {
          }
    }
 }
+
 first is the label for first outermost for loop and continue first cause the loop to skip print statement if i = 1;
 
 second is the label for second outermost for loop and continue second cause the loop to break the loop.
-
+```
 # Exceptions
 ## Using Try-Catch and Try-with-Resource
 
@@ -549,14 +565,15 @@ The catch statement allows you to define a block of code to be executed, if an e
 
 The try and catch keywords come in pairs:
 
-Syntax
+Syntax : 
+```
 try {
   //  Block of code to try
 }
 catch(Exception e) {
   //  Block of code to handle errors
 }
-
+```
 * The throw keyword
 The throw statement allows you to create a custom error.
 
@@ -564,7 +581,7 @@ The throw statement is used together with an exception type. There are many exce
 
 Example
 Throw an exception if age is below 18 (print "Access denied"). If age is 18 or older, print "Access granted":
-
+```
 public class Main {
   static void checkAge(int age) {
     if (age < 18) {
@@ -580,7 +597,7 @@ public class Main {
   }
 }
 
-
+```
 
 ## Finally
 
@@ -588,6 +605,7 @@ Finally
 The finally statement lets you execute code, after try...catch, regardless of the result:
 
 Example
+```
 public class Main {
   public static void main(String[] args) {
     try {
@@ -600,13 +618,13 @@ public class Main {
     }
   }
 }
-
+```
 ## Exception Hierarchy
 
 ![](https://static.javatpoint.com/core/images/hierarchy-of-exception-handling.png)
 
 ## Creating a custom Exception
-
+```
 // class representing custom exception  
 class InvalidAgeException  extends Exception  
 {  
@@ -616,7 +634,7 @@ class InvalidAgeException  extends Exception
         super(str);  
     }  
 }  
-    
+   
 // class that uses custom exception InvalidAgeException  
 public class TestCustomException1  
 {  
@@ -652,7 +670,7 @@ public class TestCustomException1
         System.out.println("rest of the code...");    
     }  
 }  
-
+```
 # Strings
 ## String, StringBuilder and StringBuffer.
 
@@ -738,6 +756,7 @@ Display Current Date and Time
 To display the current date and time, import the java.time.LocalDateTime class, and use its now() method:
 
 Example
+```
 import java.time.LocalDateTime; // import the LocalDateTime class
 
 public class Main {
@@ -747,7 +766,7 @@ public class Main {
   }
 }
 
-
+```
 
 ## Date Parsing, Conversion
 
@@ -768,7 +787,7 @@ The automatic conversion of primitive data type into its corresponding wrapper c
 Since Java 5, we do not need to use the valueOf() method of wrapper classes to convert the primitive into objects.
 
 Wrapper class Example: Primitive to Wrapper
-
+```
 //Java program to convert primitive into objects  
 //Autoboxing example of int to Integer  
 public class WrapperExample1{  
@@ -780,14 +799,14 @@ Integer j=a;//autoboxing, now compiler will write Integer.valueOf(a) internally
   
 System.out.println(a+" "+i+" "+j);  
 }}  
-
+```
 ## Wrapper Objects Conversion
 
 ### Unboxing
 The automatic conversion of wrapper type into its corresponding primitive type is known as unboxing. It is the reverse process of autoboxing. Since Java 5, we do not need to use the intValue() method of wrapper classes to convert the wrapper type into primitives.
 
 Wrapper class Example: Wrapper to Primitive
-
+```
 //Java program to convert object into primitives  
 //Unboxing example of Integer to int  
 public class WrapperExample2{    
@@ -799,7 +818,7 @@ int j=a;//unboxing, now compiler will write a.intValue() internally
     
 System.out.println(a+" "+i+" "+j);    
 }}    
-
+```
 # Garbage Collection
 ## Java Memory Management Overview
 
@@ -980,6 +999,7 @@ Create a File
 To create a file in Java, you can use the createNewFile() method. This method returns a boolean value: true if the file was successfully created, and false if the file already exists. Note that the method is enclosed in a try...catch block. This is necessary because it throws an IOException if an error occurs (if the file cannot be created for some reason):
 
 Example
+```
 import java.io.File;  // Import the File class
 import java.io.IOException;  // Import the IOException class to handle errors
 
@@ -998,6 +1018,7 @@ public class CreateFile {
     }
   }
 }
+```
 The output will be:
 
 File created: filename.txt
@@ -1014,6 +1035,7 @@ Write To a File
 In the following example, we use the FileWriter class together with its write() method to write some text to the file we created in the example above. Note that when you are done writing to the file, you should close it with the close() method:
 
 Example
+```
 import java.io.FileWriter;   // Import the FileWriter class
 import java.io.IOException;  // Import the IOException class to handle errors
 
@@ -1030,6 +1052,7 @@ public class WriteToFile {
     }
   }
 }
+```
 The output will be:
 
 Successfully wrote to the file.
@@ -1037,6 +1060,7 @@ Successfully wrote to the file.
 
 
 Program to read from a file using BufferedReader class
+```
 import java. Io *;
 class ReadTest
 {
@@ -1059,8 +1083,10 @@ class ReadTest
     }
   }
 }
-Copy
+```
+
 Program to write to a File using FileWriter class
+```
 import java. Io *;
 class WriteTest
 {
@@ -1079,7 +1105,7 @@ class WriteTest
   { e.printStackTrace(); }
  }
 }
-
+```
 ## Various IO Stream Classes and their usages.
 
 Before understanding IO streams, let us discuss streams. A Stream is also a sequence of data. It is neither a data structure nor it stores data. Take an example of a river stream, where water flows from source to destination. Similarly, these are data streams; data flows through one point to another.
@@ -1131,7 +1157,7 @@ Expressions are limited. They have to immediately return a value, and they canno
 Functional Interface is an interface with only single abstract method. As a functional interface can have only one abstract method that’s why it is also known as Single Abstract Method Interfaces or SAM Interfaces. We can either create our own functional interface or can use predefined functional interfaces provided by java.
 
 * Example -- 
-
+```
 package com.w3spoint;
  
 @FunctionalInterface  
@@ -1148,7 +1174,7 @@ public class FunctionalInterfaceExample implements AddInterface {
         fie.add(10, 20);  
 	}
 }
-
+```
 ## SupplierConsumer and BiConsumer
 
 A supplier is any method which takes no arguments and returns a value. Its job is to supply an instance of an expected class.
@@ -1157,7 +1183,7 @@ Whereas, a consumer is a method that consumes some value (as in method argument)
 
 * Supplier : 
 For example, every reference to a getter method is a supplier.
-
+```
 public class MyClass {
 	private Integer count;
 
@@ -1165,10 +1191,10 @@ public class MyClass {
 		return this.count;
 	}
 }
-
+```
 * Consumer : 
 For example, every reference to a setter method is consumer:
-
+```
 public class MyClass {
 	private Integer count;
 
@@ -1176,28 +1202,29 @@ public class MyClass {
 		this.count = count;
 	}
 }
-
+```
 ## Predicate and BiPredicate
 
 Predicate is a functional interface in Java that accepts exactly one input and can return a boolean value. Before going into it, we first need to understand the Functional Interface.
 
 Example : 
-
+```
 Predicate<Employee> maleAndAgeGreaterThan25 =
                 employee -> Gender.MALE.equals(employee.getGender()) 
                     && employee.getAge() > 25;
-
+```
 BiPredicate is a functional interface in Java that accepts two inputs and can return a boolean value. It is similar to the Predicate interface. The only difference is that it takes two inputs instead of one.
 
 Example : 
-
+```
 BiPredicate<Integer, Integer> isDivisible = (a, b) -> a % b == 0;
-
+```
 ## Function and BiFunction
 
 The Function interface is a pre-defined functional interface that can be used as an assignment target for a lambda expression or method reference. It takes a single parameter and returns result by calling the apply() method. While the BiFunction interface is also a pre-defined functional interface that takes two parameters and returns a result. It is similar to the Function interface except it takes two parameters.
 
 Syntax: 
+```
 @FunctionalInterface
 public interface Function<T, R>
 
@@ -1216,7 +1243,7 @@ public class SampleFunctionBiFunctionTest {
       System.out.println("The addition of two numbers are: "+ add.apply(3,2));
    }
 }
-
+```
 ## UnaryOperator and BinaryOperator
 
 ### UnaryOperator
@@ -1340,7 +1367,7 @@ Java inner class or nested class is a class that is declared inside the class or
 We use inner classes to logically group classes and interfaces in one place to be more readable and maintainable.
 
 Additionally, it can access all the members of the outer class, including private data members and methods.
-
+```
 * Syntax of Inner class -- 
 class Java_Outer_class{  
  //code  
@@ -1348,7 +1375,7 @@ class Java_Outer_class{
   //code  
  }  
 }  
-
+```
 ## Method-Local Inner Class
 
 A class i.e., created inside a method, is called local inner class in java. Local Inner Classes are the inner classes that are defined inside a block. Generally, this block is a method body. Sometimes this block can be a for loop, or an if clause. Local Inner classes are not a member of any enclosing classes. They belong to the block they are defined within, due to which local inner classes cannot have any access modifiers associated with them. However, they can be marked as final or abstract. These classes have access to the fields of the class enclosing it.
@@ -1357,7 +1384,7 @@ If you want to invoke the methods of the local inner class, you must instantiate
 
 Java local inner class example
 LocalInner1.java
-
+```
 public class localInner1{  
  private int data=30;//instance variable  
  void display(){  
@@ -1372,7 +1399,7 @@ public class localInner1{
   obj.display();  
  }  
 }  
-
+```
 ## Anonymous Inner Class
 
 Java anonymous inner class is an inner class without a name and for which only a single object is created. An anonymous inner class can be useful when making an instance of an object with certain "extras" such as overloading methods of a class or interface, without having to actually subclass a class.
@@ -1383,7 +1410,7 @@ Class (may be abstract or concrete).
 Interface
 Java anonymous inner class example using class
 TestAnonymousInner.java
-
+```
 abstract class Person{  
   abstract void eat();  
 }  
@@ -1395,7 +1422,7 @@ class TestAnonymousInner{
   p.eat();  
  }  
 }  
-
+```
 
 ## Static Inner Class
 
@@ -1406,7 +1433,7 @@ The static nested class cannot access non-static (instance) data members or
 Java static nested class example with instance method
 
 * Example -- 
-
+```
 class TestOuter1{  
   static int data=30;  
   static class Inner{  
@@ -1417,12 +1444,12 @@ class TestOuter1{
   obj.msg();  
   }  
 }  
-
+```
 # Threads
 ## Creating Threads and starting.
 
 * 1) Java Thread Example by extending Thread class
-
+```
 class Multi extends Thread{  
 public void run(){  
 System.out.println("thread is running...");  
@@ -1432,9 +1459,9 @@ Multi t1=new Multi();
 t1.start();  
  }  
 }  
-
+```
 * 2) Java Thread Example by implementing Runnable interface
-
+```
 class Multi3 implements Runnable{  
 public void run(){  
 System.out.println("thread is running...");  
@@ -1447,7 +1474,7 @@ t1.start();
  }  
 } 
 
-
+```
 
 ## Thread States.
 
