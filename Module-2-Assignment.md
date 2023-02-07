@@ -79,10 +79,14 @@ Default: The default access occurs when none of the above access specifiers are 
 
 Classes defined in the following way:
 
+```
+
 class MyClass {
     // field, constructor, and 
     // method declarations
 }
+
+```
 
 ##  Declare Interfaces
 
