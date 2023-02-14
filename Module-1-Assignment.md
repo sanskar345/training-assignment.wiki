@@ -558,4 +558,4 @@ A fork is a copy of a repository that you manage. Forks let you make changes to 
 * git push origin <source> : <destination> 
   -- push with a source branch and destination branch
 * git push origin : <branchname> 
-  Deletes a remote branch
+  -- Deletes a remote branch
