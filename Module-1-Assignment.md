@@ -536,3 +536,22 @@ Pull requests let you tell others about changes you've pushed to a branch in a r
 # Forking
 
 A fork is a copy of a repository that you manage. Forks let you make changes to a project without affecting the original repository. You can fetch updates from or submit changes to the original repository with pull requests.
+
+# Other Important git Commands - 
+
+* git branch -f <branchname> <commit or ref>
+  Makes the branch contains all the commits to the commit given the command. Changes the branch contains.
+* git tag v1 c2
+  Use to make tags.
+* git checkout HEAD^
+  Switches head to commits parent (current at which head) parent. 
+* git checkout HEAD~3
+  Switches head to head previous commits. 
+* git cherry-pick c1 c2 and ..
+* git rebase
+* git rebase -i HEAD~3
+* git pull --rebase 
+  Firstly fetches all the commits from the remote then makes a merge commit with your latest commit locally
+* git push origin <source> : <destination>
+* git push origin : <branchname> 
+  Deletes a remote branch
