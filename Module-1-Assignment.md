@@ -539,19 +539,23 @@ A fork is a copy of a repository that you manage. Forks let you make changes to 
 
 # Other Important git Commands - 
 
-* git branch -f <branchname> <commit or ref>
-  Makes the branch contains all the commits to the commit given the command. Changes the branch contains.
-* git tag v1 c2
-  Use to make tags.
-* git checkout HEAD^
-  Switches head to commits parent (current at which head) parent. 
-* git checkout HEAD~3
-  Switches head to head previous commits. 
+* git branch -f <branchname> <commit or ref> 
+  -- Makes the branch contains all the commits to the commit given the command. Changes the branch contains.
+* git tag v1 c2 
+  -- Use to make tags.
+* git checkout HEAD^ 
+  -- Switches head to commits parent (current at which head) parent. 
+* git checkout HEAD~3 
+  -- Switches head to head previous commits. 
 * git cherry-pick c1 c2 and ..
-* git rebase
-* git rebase -i HEAD~3
+  -- to pick multiple commits and place them in current branch
+* git rebase 
+  -- to merge in a way that it brings all the commits to the branch of particular branch
+* git rebase -i HEAD~3 
+  -- start interactive reabasing
 * git pull --rebase 
-  Firstly fetches all the commits from the remote then makes a merge commit with your latest commit locally
-* git push origin <source> : <destination>
+  -- Firstly fetches all the commits from the remote then makes a merge commit with your latest commit locally
+* git push origin <source> : <destination> 
+  -- push with a source branch and destination branch
 * git push origin : <branchname> 
   Deletes a remote branch
