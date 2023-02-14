@@ -539,7 +539,7 @@ A fork is a copy of a repository that you manage. Forks let you make changes to 
 
 # Other Important git Commands - 
 
-* git branch -f <branchname> <commit or ref> 
+* git branch -f branchname commit or ref
   -- Makes the branch contains all the commits to the commit given the command. Changes the branch contains.
 * git tag v1 c2 
   -- Use to make tags.
@@ -555,7 +555,7 @@ A fork is a copy of a repository that you manage. Forks let you make changes to 
   -- start interactive reabasing
 * git pull --rebase 
   -- Firstly fetches all the commits from the remote then makes a merge commit with your latest commit locally
-* git push origin <source> : <destination> 
+* git push origin source : destination 
   -- push with a source branch and destination branch
-* git push origin : <branchname> 
+* git push origin : branchname
   -- Deletes a remote branch
