@@ -166,7 +166,32 @@ Ultimately, the right programming paradigm for you will depend on your intended 
 
 _Function that goes into another function is called Callback Functions_
 
+## Filter Array Function 
 
+* This returns an array having those elements that contain or pass the particular login return in a callback function.
+
+## Map Array Function
+
+* A function that returns a new array by transforming the values of the array. For transformation it takes a function as an argument that has the transformation logic.   
+
+![image](https://user-images.githubusercontent.com/67117461/220606798-446d72b0-c61f-4ce9-94d1-063e9c1299c6.png)
+
+## Reduce
+
+* Returns a value by doing something to all the values in a array. It also needs a callback function for the logic.  
+
+![Untitled](https://user-images.githubusercontent.com/67117461/220621122-211a407c-065b-4d39-b36d-6033c0bf3ae0.png)
+
+
+## reject 
+
+* Rejects the element in an array that returns true in a callback function logic. It is like filter but reverse of it.
+
+## find
+
+* same as filter but returns only the first value which is true on login and so return an array containing a single element.
+
+## 
 
 
 
