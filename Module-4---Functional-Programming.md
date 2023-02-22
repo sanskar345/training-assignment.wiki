@@ -166,32 +166,53 @@ Ultimately, the right programming paradigm for you will depend on your intended 
 
 _Function that goes into another function is called Callback Functions_
 
-## Filter Array Function 
+## High Order Array Functions 
+
+### Filter Array Function 
 
 * This returns an array having those elements that contain or pass the particular login return in a callback function.
 
-## Map Array Function
+### Map Array Function
 
 * A function that returns a new array by transforming the values of the array. For transformation it takes a function as an argument that has the transformation logic.   
 
 ![image](https://user-images.githubusercontent.com/67117461/220606798-446d72b0-c61f-4ce9-94d1-063e9c1299c6.png)
 
-## Reduce
+### Reduce
 
 * Returns a value by doing something to all the values in a array. It also needs a callback function for the logic.  
 
 ![Untitled](https://user-images.githubusercontent.com/67117461/220621122-211a407c-065b-4d39-b36d-6033c0bf3ae0.png)
 
 
-## reject 
+### reject 
 
 * Rejects the element in an array that returns true in a callback function logic. It is like filter but reverse of it.
 
-## find
+### find
 
 * same as filter but returns only the first value which is true on login and so return an array containing a single element.
 
-## 
+## Closures 
+
+A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In other words, a closure gives you access to an outer function's scope from an inner function. In JavaScript, closures are created every time a function is created, at function creation time.
+
+Basically a function in a javascript is a closure because it has access to the outer scope of the function.  
+
+![image](https://user-images.githubusercontent.com/67117461/220625625-b231679b-089f-4777-8825-e967a7a2c24c.png)   
+
+init() creates a local variable called name and a function called displayName(). The displayName() function is an inner function that is defined inside init() and is available only within the body of the init() function. Note that the displayName() function has no local variables of its own. However, since inner functions have access to the variables of outer functions, displayName() can access the variable name declared in the parent function, init().  
+
+![image](https://user-images.githubusercontent.com/67117461/220626215-a49b8306-31f9-440c-be44-5fd5c6fdf5ba.png)  
+
+Running this code has exactly the same effect as the previous example of the init() function above. What's different (and interesting) is that the displayName() inner function is returned from the outer function before being executed.
+
+At first glance, it might seem unintuitive that this code still works. In some programming languages, the local variables within a function exist for just the duration of that function's execution. Once makeFunc() finishes executing, you might expect that the name variable would no longer be accessible. However, because the code still works as expected, this is obviously not the case in JavaScript.
+
+The reason is that functions in JavaScript form closures. A closure is the combination of a function and the lexical environment within which that function was declared. This environment consists of any local variables that were in-scope at the time the closure was created. In this case, myFunc is a reference to the instance of the function displayName that is created when makeFunc is run. The instance of displayName maintains a reference to its lexical environment, within which the variable name exists. For this reason, when myFunc is invoked, the variable name remains available for use, and "Mozilla" is passed to console.log.  
+
+
+
 
 
 
