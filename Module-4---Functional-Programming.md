@@ -136,5 +136,21 @@ As highlighted in a paper published by John Hughes of the University of Glasgow,
 “Functional programming languages provide two new kinds of glue — higher-order functions and lazy evaluation. Using these glues, one can modularize programs in new and useful ways,” Hughes notes in his paper.
 
 
+# Object-Oriented Programming vs Functional Programming
+
+While there are several key differences between object-oriented and functional programming, one is the imperative versus declarative programming model. 
+
+OOP uses the imperative programming model, meaning functions are invariably coded in every step needed to solve a problem. You code each operation with the code itself specifying how to solve the problem. This model requires the programmer to know which functions are necessary to solve a problem instead of relying on models that can solve the problems. 
+
+FP uses the declarative programming model, meaning it relies on the underlying concepts of a programming language to execute the necessary steps to reach the predetermined outcome. 
+
+Imperative programs focus on the step-by-step process of solving a problem, whereas declarative programs focus on the result of solving a problem.
+
+Another critical difference is mutability: OOP uses mutable data while FP uses immutable data. You can alter (or mutate) mutable objects after creation, whereas you can’t for immutable objects. In FP, you’ll need to make a copy of the object and use that copy to write the rest of your code. 
+
+Overall, immutable code is easier to update, more efficient to manage, and easier to test and debug. And because variables are constant, the resulting code is easier to understand and reason about. Many programmers and software developers prefer to work with FP models. 
+
+Ultimately, the right programming paradigm for you will depend on your intended application. OOP works best for standardized and straightforward projects, whereas FP works best for projects that require scalability and flexibility.
+
 
 
