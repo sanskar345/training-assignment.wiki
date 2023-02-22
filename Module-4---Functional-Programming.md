@@ -152,5 +152,22 @@ Overall, immutable code is easier to update, more efficient to manage, and easie
 
 Ultimately, the right programming paradigm for you will depend on your intended application. OOP works best for standardized and straightforward projects, whereas FP works best for projects that require scalability and flexibility.
 
+# Terms Used in Functional Programming - 
+
+## High Order Function
+
+* Functions can be variable
+
+![image](https://user-images.githubusercontent.com/67117461/220603403-c640d3ec-9370-4b70-96ea-8cb96e12fba1.png)
+
+* Function in an Argument and a function can return a function.  
+
+![image](https://user-images.githubusercontent.com/67117461/220604257-6621c4cd-a7a1-4c86-a916-f513c9616c2e.png)
+
+_Function that goes into another function is called Callback Functions_
+
+
+
+
 
 
