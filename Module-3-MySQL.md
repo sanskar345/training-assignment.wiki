@@ -173,3 +173,150 @@ The following is the syntax that allows us to release a lock for a table in MySQ
 ```
 UNLOCK TABLES;  
 ```
+# Queries:
+1) MySQL Create Database:
+```
+create database db1;   
+```
+2) MySQL Select/Use Database:
+```
+use db1;   
+```
+3) MySQL Create Query:
+```
+CREATE TABLE customers    
+(id int(10),    
+ name varchar(50),    
+ city varchar(50),  
+ PRIMARY KEY (id )    
+);    
+```
+4) MySQL Alter Query:
+```
+ALTER TABLE customers   
+ADD age varchar(50);    
+```
+5) MySQL Insert Query:
+```
+insert into customers values(101,'rahul','delhi');  
+```
+6) MySQL Update Query:
+```
+update customers set name='bob', city='london' where id=101;  
+```
+7) MySQL Delete Query:
+```
+delete from customers where id=101;  
+```
+8) MySQL Select Query
+```
+SELECT * from customers;  
+```
+9) MySQL Truncate Table Query:
+```
+truncate table customers;  
+```
+10) MySQL Drop Query:
+```
+drop table customers;  
+```
+# Index:
+
+An index is a data structure that allows us to add indexes in the existing table. It enables you to improve the faster retrieval of records on a database table. It creates an entry for each value of the indexed columns. We use it to quickly find the record without searching each row in a database table whenever the table is accessed. We can create an index by using one or more columns of the table for efficient access to the records.
+
+When a table is created with a primary key or unique key, it automatically creates a special index named PRIMARY. We called this index as a clustered index. All indexes other than PRIMARY indexes are known as a non-clustered index or secondary index.
+
+Need for Indexing in MySQL
+Suppose we have a contact book that contains names and mobile numbers of the user. In this contact book, we want to find the mobile number of Martin Williamson. If the contact book is an unordered format means the name of the contact book is not sorted alphabetically, we need to go over all pages and read every name until we will not find the desired name that we are looking for. This type of searching name is known as sequential searching.
+
+To find the name and contact of the user from table contactbooks, generally, we used to execute the following query:
+```
+SELECT mobile_number FROM contactbooks WHERE first_name = 'Martin' AND last_name = 'Taybu';  
+```
+This query is very simple and easy. Although it finds the phone number and name of the user fast, the database searches entire rows of the table until it will not find the rows that you want. Assume, the contactbooks table contains millions of rows, then, without an index, the data retrieval takes a lot of time to find the result. In that case, the database indexing plays an important role in returning the desired result and improves the overall performance of the query.
+
+If we want to add index in table, we will use the CREATE INDEX statement as follows:
+```
+mysql> CREATE INDEX [index_name] ON [table_name] (column names)  
+```
+
+# Clauses:
+##  WHERE:
+MySQL WHERE Clause is used with SELECT, INSERT, UPDATE and DELETE clause to filter the results. It specifies a specific position where you have to do the operation.
+## Distinct:
+MySQL DISTINCT clause is used to remove duplicate records from the table and fetch only the unique records. The DISTINCT clause is only used with the SELECT statement.
+## FROM:
+The MySQL FROM Clause is used to select some records from a table. It can also be used to retrieve records from multiple tables using JOIN condition.
+## ORDER BY:
+The MYSQL ORDER BY Clause is used to sort the records in ascending or descending order.
+## GROUP BY:
+The MYSQL GROUP BY Clause is used to collect data from multiple records and group the result by one or more column. It is generally used in a SELECT statement.
+
+You can also use some aggregate functions like COUNT, SUM, MIN, MAX, AVG etc. on the grouped column.
+## HAVING:
+MySQL HAVING Clause is used with GROUP BY clause. It always returns the rows where condition is TRUE.
+
+# Joins:
+1. All RDBMS are relational in nature, we refer to other tables to get meaningful outcomes.
+2. FK are used to do reference to other table.
+## INNER JOIN
+1. Returns a resultant table that has matching values from both the tables or all the tables.
+2. SELECT column-list FROM table1 INNER JOIN table2 ON condition1
+INNER JOIN table3 ON condition2
+…;
+## Alias in MySQL (AS)
+Aliases in MySQL is used to give a temporary name to a table or a column in a table for the purpose of
+a particular query. It works as a nickname for expressing the tables or column names. It makes the query short
+and neat.
+2. SELECT col_name AS alias_name FROM table_name;
+3. SELECT col_name1, col_name2,... FROM table_name AS alias_name;
+## OUTER JOIN
+## LEFT JOIN
+1. This returns a resulting table that all the data from left table and the matched data from the right table.
+2. SELECT columns FROM table LEFT JOIN table2 ON Join_Condition;
+## RIGHT JOIN
+1. This returns a resulting table that all the data from right table and the matched data from the left table.
+2. SELECT columns FROM table RIGHT JOIN table2 ON join_cond;
+## FULL JOIN
+1. This returns a resulting table that contains all data when there is a match on left or right table data.
+2. Emulated in MySQL using LEFT and RIGHT JOIN.
+3. LEFT JOIN UNION RIGHT JOIN.
+4. SELECT columns FROM table1 as t1 LEFT JOIN table2 as t2 ON t1.id = t2.id
+## UNION
+SELECT columns FROM table1 as t1 RIGHT JOIN table2 as t2 ON t1.id = t2.id;
+## UNION ALL, 
+can also be used this will duplicate values as well while UNION gives unique values.
+## CROSS JOIN
+1. This returns all the cartesian products of the data present in both tables. Hence, all possible variations
+are reflected in the output.
+2. Used rarely in practical purpose.
+3. Table-1 has 10 rows and table-2 has 5, then resultant would have 50 rows.
+4. SELECT column-lists FROM table1 CROSS JOIN table2;
+## SELF JOIN
+1. It is used to get the output from a particular table when the same table is joined to itself.
+2. Used very less.
+3. Emulated using INNER JOIN.
+4. SELECT columns FROM table as t1 INNER JOIN table as t2 ON t1.id = t2.id;
+## Join without using join keywords.
+1. SELECT * FROM table1, table2 WHERE condition;
+2. e.g., SELECT artist_name, album_name, year_recordedFROM artist, albumWHERE artist.id = album.artist_id;
+
+# SET OPERATIONS:
+Used to combine multiple select statements.
+Always gives distinct rows.
+## UNION
+Combines two or more SELECT statements.
+SELECT * FROM table1
+## UNION
+SELECT * FROM table2;
+Number of column, order of column must be same for table1 and table2.
+## INTERSECT
+Returns common values of the tables.
+Emulated.
+SELECT DISTINCT column-list FROM table-1 INNER JOIN table-2 USING(join_cond);
+SELECT DISTINCT * FROM table1 INNER JOIN table2 ON USING(id);
+## MINUS
+This operator returns the distinct row from the first table that does not occur in the second table.
+Emulated.
+SELECT column_list FROM table1 LEFT JOIN table2 ON condition WHERE table2.column_name IS NULL;
+e.g., SELECT id FROM table-1 LEFT JOIN table-2 USING(id) WHERE table-2.id IS NULL;
