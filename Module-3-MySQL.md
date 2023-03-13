@@ -320,3 +320,30 @@ This operator returns the distinct row from the first table that does not occur 
 Emulated.
 SELECT column_list FROM table1 LEFT JOIN table2 ON condition WHERE table2.column_name IS NULL;
 e.g., SELECT id FROM table-1 LEFT JOIN table-2 USING(id) WHERE table-2.id IS NULL;
+
+# Normalization: 
+Normalisation is a step towards DB optimisation.
+1. Normalisation is used to minimise the redundancy from a relations. It is also used to eliminate undesirable
+characteristics like Insertion, Update, and Deletion Anomalies.
+2. Normalisation divides the composite attributes into individual attributes OR larger table into smaller and links them
+using relationships.
+3. The normal form is used to reduce redundancy from the database table.
+
+## Types of Normal forms:
+1. 1NF
+* Every relation cell must have atomic value.
+* Relation must not have multi-valued attributes.
+
+2. 2NF
+* Relation must be in 1NF.
+* There should not be any partial dependency.
+* All non-prime attributes must be fully dependent on PK.
+* Non prime attribute can not depend on the part of the PK.
+3. 3NF
+* Relation must be in 2NF.
+* No transitivity dependency exists.
+* Non-prime attribute should not find a non-prime attribute.
+4. BCNF (Boyce-Codd normal form)
+* Relation must be in 3NF.
+* FD: A -> B, A must be a super key.
+* We must not derive prime attribute from any prime or non-prime attribute.
