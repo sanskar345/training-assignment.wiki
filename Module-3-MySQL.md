@@ -281,11 +281,11 @@ and neat.
 1. This returns a resulting table that contains all data when there is a match on left or right table data.
 2. Emulated in MySQL using LEFT and RIGHT JOIN.
 3. LEFT JOIN UNION RIGHT JOIN.
-4. SELECT columns FROM table1 as t1 LEFT JOIN table2 as t2 ON t1.id = t2.id
-## UNION
+Example:
+SELECT columns FROM table1 as t1 LEFT JOIN table2 as t2 ON t1.id = t2.id
+UNION
 SELECT columns FROM table1 as t1 RIGHT JOIN table2 as t2 ON t1.id = t2.id;
-## UNION ALL, 
-can also be used this will duplicate values as well while UNION gives unique values.
+UNION ALL, can also be used this will duplicate values as well while UNION gives unique values.
 ## CROSS JOIN
 1. This returns all the cartesian products of the data present in both tables. Hence, all possible variations
 are reflected in the output.
