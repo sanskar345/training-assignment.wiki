@@ -305,10 +305,10 @@ are reflected in the output.
 Used to combine multiple select statements.
 Always gives distinct rows.
 ## UNION
-Combines two or more SELECT statements.
-SELECT * FROM table1
-## UNION
-SELECT * FROM table2;
+Combines two or more SELECT statements.  
+SELECT * FROM table1  
+UNION  
+SELECT * FROM table2;  
 Number of column, order of column must be same for table1 and table2.
 ## INTERSECT
 Returns common values of the tables.
