@@ -675,14 +675,14 @@ Output:
 
 # Different Functions 
 
-String
+String   
 toLower, toUpper, concat, join, split, substring, trim, leftPad e rightPad
 
-Number
+Number   
 min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
 
-Type
+Type      
 toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
 
-List
+List   
 firstElement, lastElement, elementAt, toList, sort
