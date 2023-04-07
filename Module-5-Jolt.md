@@ -686,3 +686,112 @@ toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squash
 
 List   
 firstElement, lastElement, elementAt, toList, sort
+
+# Map to list
+
+Input: 
+```
+{
+  "ratings": {
+    "primary": 5,
+    "quality": 4,
+    "design": 5
+  }
+}
+```
+
+Spec:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "ratings": {
+        "*": {
+          // #2 means go three levels up the tree (count from 0),
+          //  and ask the "ratings" node, how many of it's
+          //  children have been matched.
+          //
+          // This allows us to put the Name and the Value into
+          //  the same object in the Ratings array.
+          "$": "Ratings[#2].Name",
+          "@": "Ratings[#2].Value"
+        }
+      }
+    }
+  }
+]
+```
+
+Ouput:
+```
+{
+  "Ratings" : [ {
+    "Name" : "primary",
+    "Value" : 5
+  }, {
+    "Name" : "quality",
+    "Value" : 4
+  }, {
+    "Name" : "design",
+    "Value" : 5
+  } ]
+}
+
+```
+
+# List to Map
+
+Input:
+
+```
+{
+  "Photos": [
+    {
+      "Id": "327703",
+      "Caption": "TEST>> photo 1",
+      "Url": "http://bob.com/0001/327703/photo.jpg"
+    },
+    {
+      "Id": "327704",
+      "Caption": "TEST>> photo 2",
+      "Url": "http://bob.com/0001/327704/photo.jpg"
+    }
+  ]
+}
+````
+
+Spec:
+
+```
+  [
+    // Flatten an array of photo objects into a prefixed
+    //  soup of properties.
+    {
+      "operation": "shift",
+      "spec": {
+        "Photos": {
+          "*": {
+            "Id": "photo-&1-id",
+            "Caption": "photo-&1-caption",
+            "Url": "photo-&1-url"
+          }
+        }
+      }
+    }
+  ]
+```
+
+Output:
+
+```
+{
+  "photo-0-id" : "327703",
+  "photo-0-caption" : "TEST>> photo 1",
+  "photo-0-url" : "http://bob.com/0001/327703/photo.jpg",
+  "photo-1-id" : "327704",
+  "photo-1-caption" : "TEST>> photo 2",
+  "photo-1-url" : "http://bob.com/0001/327704/photo.jpg"
+}
+
+```
