@@ -87,6 +87,9 @@ Spec:
   }
 ]
 ```
+Explanation - 
+
+Through the "." (dot) notation, we are able to define levels in the new JSON that we want to create. With "name":"customer.fullName" we take the value of the field name and throw it into the field fullName inside of the object customer, and in "address":"customer.address.street" we take the value of the field address and throw it into the field street inside of the object address which will also be contained in the object costumer.
 
 output: 
 
@@ -109,25 +112,143 @@ output:
 
 It is used to add new fields or objects in a JSON if they don't already exist.
 
+Example - 
+
+Input  
+
+```
+
+```
+Spec: 
+
+```
+
+```
+
+output: 
+
+```
+
+```
+
+
 ## remove
 
 Used to remove fields or objects from a JSON.
+
+Example - 
+
+Input  
+
+```
+
+```
+Spec: 
+
+```
+
+```
+
+output: 
+
+```
+
+```
+
 
 ## sort
 
 Used to sort fields and objects in a JSON in alphabetical order.
 
+Example - 
+
+Input  
+
+```
+
+```
+Spec: 
+
+```
+
+```
+
+output: 
+
+```
+
+```
+
+
 ## cardinality
 
 Used to transform simple fields and objects into lists of objects and vice-versa.
+
+Example - 
+
+Input  
+
+```
+
+```
+Spec: 
+
+```
+
+```
+
+output: 
+
+```
+
+```
+
 
 ## modify-default-beta
 
 modify-default-beta will assign a value to a field if it does not exist
 
+Example - 
+
+Input  
+
+```
+
+```
+Spec: 
+
+```
+
+```
+
+output: 
+
+```
+
+```
+
+
 ## modify-overwrite-beta
 
 modify-overwrite-beta will overwrite any value even if the field already exists.
 
+Example - 
+
+Input  
+
+```
+
+```
+Spec: 
+
+```
+
+```
+
+output: 
+
+```
+
+```
 
 # Wildcards in JOLT
