@@ -117,18 +117,38 @@ Example -
 Input  
 
 ```
-
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10"
+  }
+}
 ```
 Spec: 
 
 ```
-
+[
+  {
+    "operation": "default",
+    "spec": {
+      "customer": {
+        "birthDate": "01/01/1970"
+      }
+    }
+  }
+]
 ```
 
 output: 
 
 ```
-
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10",
+    "birthDate": "01/01/1970"
+  }
+}
 ```
 
 
@@ -141,42 +161,80 @@ Example -
 Input  
 
 ```
-
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10",
+    "birthDate": "01/01/1970"
+  }
+}
 ```
 Spec: 
 
 ```
-
+[
+  {
+    "operation": "remove",
+    "spec": {
+      "customer": {
+        "birthDate": ""
+      }
+    }
+  }
+]
 ```
 
 output: 
 
 ```
-
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10"
+  }
+}
 ```
 
 
 ## sort
 
-Used to sort fields and objects in a JSON in alphabetical order.
+Used to sort fields and objects in JSON in alphabetical order.
 
 Example - 
 
 Input  
 
 ```
-
+{
+  "employee": {
+    "phone": "9 9999-9999",
+    "name": "Employee Sort",
+    "birthDate": "01/01/1980",
+    "role": "JOLT Analyst"
+  }
+}
 ```
 Spec: 
 
 ```
-
+[
+  {
+    "operation": "sort"
+  }
+]
 ```
 
 output: 
 
 ```
-
+{
+  "employee": {
+    "birthDate": "01/01/1980",
+    "name": "Employee Sort",
+    "phone": "9 9999-9999",
+    "role": "JOLT Analyst"
+  }
+}
 ```
 
 
@@ -189,18 +247,39 @@ Example -
 Input  
 
 ```
-
+{
+  "products": {
+    "name": "Product A",
+    "id": "123-A",
+    "value": 10
+  }
+}
 ```
 Spec: 
 
 ```
-
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "products": "MANY"
+    }
+  }
+]
 ```
 
 output: 
 
 ```
-
+{
+  "products": [
+    {
+      "name": "Product A",
+      "id": "123-A",
+      "value": 10
+    }
+  ]
+}
 ```
 
 
