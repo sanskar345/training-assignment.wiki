@@ -292,18 +292,44 @@ Example -
 Input  
 
 ```
-
+{
+  "student": {
+    "name": "sanskar soni",
+    "scores": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
 ```
 Spec: 
 
 ```
-
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "student": {
+        "name": "=toUpper(@(1,name))",
+        "maxScore": "=max(@(1,scores))"
+      }
+    }
+    }
+]
 ```
 
 output: 
 
 ```
-
+{
+  "student" : {
+    "name" : "SANSKAR SONI",
+    "scores" : [ 1, 2, 3, 4 ],
+    "maxScore" : 4
+  }
+}
 ```
 
 
@@ -316,18 +342,347 @@ Example -
 Input  
 
 ```
-
+{
+  "student": {
+    "name": "sanskar soni",
+    "scores": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
 ```
 Spec: 
 
 ```
-
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "student": {
+        "name": "=toUpper(@(1,name))",
+        "maxScore": "=max(@(1,scores))"
+      }
+    }
+    }
+]
 ```
 
 output: 
 
 ```
+{
+  "student" : {
+    "name" : "sanskar soni`",
+    "scores" : [ 1, 2, 3, 4 ],
+    "maxScore" : 4
+  }
+}
 
 ```
 
 # Wildcards in JOLT
+
+## &
+
+It uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation. This wildcard is based on the navigation made during the transformation.
+
+Usage: RHS
+Operation: shift
+
+Example:
+
+Input:
+
+```
+{
+  "name": "Client Example",
+  "email": "client-example@email.com"
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "name": "client.&",
+      "email": "client.&"
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "client": {
+    "name": "Client Example",
+    "email": "client-example@email.com"
+  }
+}
+```
+
+## * (asterisk)
+
+References all fields and objects in a JSON without having to make their names explicit in the transformation.
+
+Usage: LHS
+Operations: shift, remove, cardinality, modify-default-beta e modify-overwrite-beta
+
+Example:
+
+Input:
+
+```
+{
+  "name": "Customer Example",
+  "email": "cliente-exemplo@email.com",
+  "document": "1234567890",
+  "birthDate": "10/31/1990",
+  "address": "Customer Example Street"
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": "customer.&",
+      "document": "customer.ssn"
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "client-example@email.com",
+    "document": "1234567890",
+    "birthDate": "10/31/1990",
+    "address": "Customer Example Street"
+  }
+}
+```
+
+
+## @
+
+References the value of a field or object contained in the input JSON, but has different effects depending on its usage.
+
+Usage: LHS e RHS
+Operations: shift (LHS e RHS), modify-default-beta (RHS) e modify-overwrite-beta (RHS).
+
+Example:
+
+Input:
+
+```
+{
+  "key": "code",
+  "value": "123-ABC"
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "product.@(1,key)"
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "product": {
+    "code": "123-ABC"
+  }
+}
+```
+
+
+## $
+
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+
+Usage: LHS
+Operations: shift
+
+Example:
+
+Input:
+
+```
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "category": "CATEG-1",
+    "weight": 25
+  }
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": {
+          "$": "product[]"
+        }
+      }
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "product": [
+    "name",
+    "value",
+    "category",
+    "weight"
+  ]
+}
+```
+
+
+## #
+
+If used in LHS, it has the function of entering values ​​manually in the output JSON.
+
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+
+Usage: LHS e RHS
+Operations: shift
+
+Example:
+
+Input:
+
+```
+{ 
+  "product": { 
+    "name": "Product Example", 
+    "value": 10, 
+    "weight": 25 
+  } 
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": "product.&",
+        "#DEFAULT-CATEGORY": "product.category"
+      }
+    }
+  }
+]
+```
+
+Output:
+
+```
+{ 
+  "product": { 
+    "name": "Product Example", 
+    "value": 10, 
+    "category": "CATEG-1", 
+    "weight": 25 
+  } 
+}
+```
+
+
+## | (pipe)
+
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+
+Usage: LHS
+Operations: shift
+
+Example:
+
+Input:
+
+```
+{
+  "customer": {
+    "fullName": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+```
+
+Spec:
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "fullName|customerName": "customer.nome",
+        "email": "customer.&"
+      }
+    }
+  }
+]
+```
+
+Output:
+
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+```
+
+# Different Functions 
+
+String
+toLower, toUpper, concat, join, split, substring, trim, leftPad e rightPad
+
+Number
+min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide e divideAndRound
+
+Type
+toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls, squashNulls, size
+
+List
+firstElement, lastElement, elementAt, toList, sort
