@@ -52,6 +52,59 @@ They are:
 
 Used to change the structure of a JSON, keeping the values contained in that same JSON.
 
+Example - 
+
+Input  
+
+```
+{ 
+  "client": { 
+    "name": "Sample Client", 
+    "email": "sample-client@email.com", 
+    "ssn": "123.456.789.10", 
+    "birthDate": "02/15/1985", 
+    "address": "Sample Client street, 123",
+    "country": "United States",
+    "number": "8888-8888"
+  } 
+}
+```
+Spec: 
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "client": {
+        "name": "customer.fullName",
+        "birthDate": "customer.birthDate",
+        "address": "customer.address.street",
+        "country": "customer.address.country",
+        "number": ["customer.phoneNumber", "customer.mobileNumber"]
+      }
+    }
+  }
+]
+```
+
+output: 
+
+```
+{
+  "customer" : {
+    "fullName" : "Sample Client",
+    "birthDate" : "02/15/1985",
+    "address" : {
+      "street" : "Sample Client street, 123",
+      "country" : "United States"
+    },
+    "phoneNumber" : "8888-8888",
+    "mobileNumber" : "8888-8888"
+  }
+}
+```
+
 ## default
 
 It is used to add new fields or objects in a JSON if they don't already exist.
