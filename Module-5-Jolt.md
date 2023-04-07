@@ -4,4 +4,77 @@ JSON stands for JavaScript Object Notation. JSON is based on a subset of the Jav
 # JOLT 
 Jolt is a Java-based library for transforming JSON data from one format to another. It provides a simple way to convert JSON data into a new structure by specifying a set of transformation rules in JSON format. Jolt is particularly useful when working with complex or nested JSON structures, as it allows you to extract, modify, and combine data from multiple sources.
 
-# 
+# How data is Transformed in JOLT
+
+The transformation process in JOLT involves creating a set of JSON specifications or rules, called JOLT specifications or JOLT chains, that describe how the input JSON should be transformed. These specifications define the operations that should be performed on the input JSON data, such as removing or renaming fields, changing the data types, or modifying the structure of the data.
+
+JOLT specifications are created using a simple syntax that consists of a series of key-value pairs. The keys in these pairs represent the input JSON fields, while the values represent the desired output fields or transformations. JOLT supports a variety of transformation operations, including shift, default, remove, and modify.
+
+# Spec In JOLT
+
+A JOLT specification is a set of rules that defines how JSON data should be transformed from one format to another
+
+# Advantages and Disadvantages of JOLT
+
+## Advantages - 
+
+* Minimizes the code in Java applications.
+* Faster data transfrmation.
+* Spec can be reused and can be useful to transform the same type of data with some changes.
+
+## Disadvantages - 
+
+* Requirement of high memory as it stores whole objects rather than a stream.
+* Documentation is bad.
+* No stable release.
+* It is difficult to write a spec for a complex JSON.
+
+# Operations In JOLT
+
+There are several types of operations in JOLT.
+They are:
+ 
+* shift
+
+* default
+
+* remove
+
+* sort
+
+* cardinality
+
+* modify-default-beta
+
+* modify-overwrite-beta
+
+## shift
+
+Used to change the structure of a JSON, keeping the values contained in that same JSON.
+
+## default
+
+It is used to add new fields or objects in a JSON if they don't already exist.
+
+## remove
+
+Used to remove fields or objects from a JSON.
+
+## sort
+
+Used to sort fields and objects in a JSON in alphabetical order.
+
+## cardinality
+
+Used to transform simple fields and objects into lists of objects and vice-versa.
+
+## modify-default-beta
+
+modify-default-beta will assign a value to a field if it does not exist
+
+## modify-overwrite-beta
+
+modify-overwrite-beta will overwrite any value even if the field already exists.
+
+
+# Wildcards in JOLT
