@@ -842,3 +842,65 @@ Output -
 }
 
 ```
+
+# List Functions - 
+
+* size - Gives the size of the list.
+* firstElement - Gives the first element.
+* lastElement - Gives the last element.
+* sort - sorts the list in ascending order
+
+Input - 
+
+```
+{
+  "scores": [
+    4,
+    2,
+    8,
+    7,
+    5
+  ]
+}
+```
+
+Spec - 
+
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      // what is the length of the scores array
+      "numScores": "=size(@(1,scores))",
+      //
+      // Pull individual data out of the scores array
+      "firstScore": "=firstElement(@(1,scores))",
+      "lastScore": "=lastElement(@(1,scores))",
+      //
+      // Assuming that the scores array is always size of 5
+      "scoreAtMidPoint": "=elementAt(@(1,scores),2)",
+      // Sort the scores ascending
+      "sortedScores": "=sort(@(1,scores))"
+    }
+  }
+]
+```
+
+Output - 
+
+```
+{
+  "scores" : [ 4, 2, 8, 7, 5 ],
+  "numScores" : 5,
+  "firstScore" : 4,
+  "lastScore" : 5,
+  "sortedScores" : [ 2, 4, 5, 7, 8 ]
+}
+
+```
+
+# Concatenation in String 
+
+* concat - concats strings.
+* join -  join the values in the array into a string.
