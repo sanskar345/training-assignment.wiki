@@ -904,3 +904,56 @@ Output -
 
 * concat - concats strings.
 * join -  join the values in the array into a string.
+
+# How to grab LHS key values 
+
+We can use $ for this.
+
+Input - 
+
+```
+{
+  "rating": {
+    "primary": {
+      "value": 3,
+      "max": 5
+    },
+    "quality": {
+      "value": 3,
+      "max": 7
+    }
+  }
+}
+```
+
+Spec - 
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "rating": {
+        // loop thru all the ratings
+        "*": {
+          // "$" is actually "$(0)" means grab the key 0 levels up the tree
+          //   and use that as the output.
+          // "ratingNames[]" means send the ouput to a ratingNames array,
+          //   even if there is only one output
+          "$": "ratingNames[]"
+        }
+      }
+    }
+  }
+]
+
+```
+
+Output -
+
+```
+{
+  "ratingNames" : [ "primary", "quality" ]
+}
+
+```
