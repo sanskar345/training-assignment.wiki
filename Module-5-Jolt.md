@@ -795,3 +795,12 @@ Output:
 }
 
 ```
+
+# How to multiply without using multiply 
+
+For example, you want to multiply 2 * 3 = 6.
+
+You can do this by - 1/3  = 0.3333 
+                     2/0.3333 = 6
+                     that is . - 2/1/3 = 6
+
