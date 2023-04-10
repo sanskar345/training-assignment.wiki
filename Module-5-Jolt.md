@@ -800,7 +800,45 @@ Output:
 
 For example, you want to multiply 2 * 3 = 6.
 
-You can do this by - 1/3  = 0.3333 
-                     2/0.3333 = 6
+You can do this by - 1/3  = 0.3333, 
+                     2/0.3333 = 6, 
                      that is . - 2/1/3 = 6
 
+#Escaping Characters 
+
+We can use \\ to escape character
+
+Input - 
+
+```
+{
+  "@ratings": {
+    "value": 6
+  }
+}
+```
+
+Spec - 
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "\\@ratings": "rating"
+    }
+  }
+  ]
+
+```
+
+Output - 
+
+```
+{
+  "rating" : {
+    "value" : 6
+  }
+}
+
+```
