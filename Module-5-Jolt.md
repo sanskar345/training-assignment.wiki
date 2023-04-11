@@ -957,3 +957,56 @@ Output -
 }
 
 ```
+
+# If-Else with Jolt
+
+Example - 
+
+In this example, we are making the field citizenship and on a conditional basis adding value to the field citizenship that is if Brazil then Brazilian and for any other Foreigner.
+
+Input - 
+
+```
+{  
+    "client": {    
+        "name": "Sample client",    
+        "age": "32",    
+        "maritalStatus": "Single",    
+        "country": "Brazil"  
+    }
+}
+```
+
+Spec - 
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "client": {
+        "name": "client.name",
+        "country": {
+          "Brazil": {
+            "#Brazilian": "client.citizenship"
+          },
+          "*": {
+            "#Foreigner": "client.citizenship"
+          }
+        }
+      }
+    }
+  }
+]
+```
+
+output - 
+
+```
+{
+  "client" : {
+    "name" : "Sample client",
+    "citizenship" : "Brazilian"
+  }
+}
+```
