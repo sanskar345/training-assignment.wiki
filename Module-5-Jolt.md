@@ -1010,3 +1010,46 @@ output -
   }
 }
 ```
+
+# Type Conversion Example 
+
+Input - 
+
+```
+{
+  "running": "true",
+  "name": "sanskar",
+  "number": 44,
+  "numberInString": "55"
+}
+```
+
+Spec - 
+
+```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "products": {
+        "*": "MANY"
+      }
+    }
+  }
+
+  ]
+```
+
+Output - 
+
+```
+{
+  "products" : {
+    "3" : [ "s" ],
+    "2" : [ "s" ],
+    "1" : [ "s" ],
+    "4" : [ "s" ]
+  }
+}
+
+```
