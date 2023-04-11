@@ -1027,29 +1027,29 @@ Input -
 Spec - 
 
 ```
-[
-  {
-    "operation": "cardinality",
+[{
+    "operation": "modify-overwrite-beta",
     "spec": {
-      "products": {
-        "*": "MANY"
-      }
+      "running": ["=toBoolean", false],
+      "name": ["=toBoolean", false],
+      "number": ["=toString", "n/a"],
+      "numberInString": ["=toInteger", 1]
     }
-  }
-
+}
   ]
+
 ```
 
 Output - 
 
 ```
 {
-  "products" : {
-    "3" : [ "s" ],
-    "2" : [ "s" ],
-    "1" : [ "s" ],
-    "4" : [ "s" ]
-  }
+  "running" : true,
+  "name" : false,
+  "number" : "44",
+  "numberInString" : 55
 }
 
+
 ```
+
