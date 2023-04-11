@@ -1053,3 +1053,53 @@ Output -
 
 ```
 
+# String Concatenation Example 
+
+Input -
+
+```
+{
+  "fname": "Sanskar",
+  "lname": "Soni",
+  "fullname": [
+    "Sanskar",
+    "Soni"
+  ]
+}
+```
+
+Spec - 
+
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "name": "=concat(@(1,fname), ' ',@(1,lname))",
+      "fullName": "=join(' ', @(1,fullname))"
+    }
+  },
+
+  // for removing
+
+  {
+    "operation": "remove",
+    "spec": {
+      "fname": "",
+      "lname": "",
+      "fullname": ""
+    }
+  }
+  ]
+
+```
+
+Output - 
+
+```
+{
+  "name" : "Sanskar Soni",
+  "fullName" : "Sanskar Soni"
+}
+
+```
