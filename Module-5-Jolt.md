@@ -1108,46 +1108,46 @@ Output -
 
 ## String
 
-toLower - converts the string into lowercase -- accepts only one argument that is string.  
-toUpper - converts the string into uppercase -- accepts only one argument that is string.  
-concat - concats strings -- accepts three args that are string  
-join - Join the string with the string given in first arg -- accepts three strings as argument where first is the joining string.  
-split - split the string into an array based on the given delimiter -- accepts two args : first - delimiter, second - string  
-substring - to create a substring -- accepts three args: first - string, second - start index, third - end index  
-trim - trims the extra space before and after the string -- accepts one arg that is string  
-leftPad e rightPad - adds the characters to the string on start or end to make it to the desired length -- accepts three args: first - input string,   
+* toLower - converts the string into lowercase -- accepts only one argument that is string.  
+* toUpper - converts the string into uppercase -- accepts only one argument that is string.  
+* concat - concats strings -- accepts three args that are string  
+* join - Join the string with the string given in first arg -- accepts three strings as argument where first is the joining string.  
+* split - split the string into an array based on the given delimiter -- accepts two args : first - delimiter, second - string  
+* substring - to create a substring -- accepts three args: first - string, second - start index, third - end index  
+* trim - trims the extra space before and after the string -- accepts one arg that is string  
+* leftPad e rightPad - adds the characters to the string on start or end to make it to the desired length -- accepts three args: first - input string,   
                      second - string desired length, third - character that is to be added   
 
 ## Type
 
-toInteger - converts the to int   
-toDouble - converts the to double  
-toLong - converts the to ong  
-toBoolean - converts the to int   
-toString - converts the to string  
-squashNulls - Regarding the recursivelySquashNulls and squashNulls functions, both are applicable only to objects and lists and serve to remove fields   
+* toInteger - converts the to int   
+* toDouble - converts the to double  
+* toLong - converts the to ong  
+* toBoolean - converts the to int   
+* toString - converts the to string  
+* squashNulls - Regarding the recursivelySquashNulls and squashNulls functions, both are applicable only to objects and lists and serve to remove fields   
               with null values, however while recursivelySquashNulls will look at all levels below the object or list, squashNulls will look just 1 level 
               below.  
 size - return the size of string  
 
 ## List 
 
-firstElement - returns the first element from the array -- accepts only one arg i.e. array  
-lastElement - returns the last element from the array -- accepts only one arg i.e. array   
-elementAt - return the element at index -- accepts two args: first - array, second - index  
-toList - return an array containing the give string -- accepts only one  arg that is string
-sort - sorts the array lexicographical order -- accepts only one arg i.e. array  
+* firstElement - returns the first element from the array -- accepts only one arg i.e. array  
+* lastElement - returns the last element from the array -- accepts only one arg i.e. array   
+* elementAt - return the element at index -- accepts two args: first - array, second - index  
+* toList - return an array containing the give string -- accepts only one  arg that is string
+* sort - sorts the array lexicographical order -- accepts only one arg i.e. array  
 
 ## Number
 
-min - return min from the array  -- accepts two arg - first and second val  
-max - returns max from the array  -- accepts two arg - first and second val   
-abs - give the absolute value -- accepts only one arg i.e. int val  
-avg - calculates the avg from the array -- accepts array  
-intSum - sums the array  -- accepts array  
-doubleSum - sums the array returns the value in double  -- accepts array  
-longSum - sums the array returns the value in long -- accepts array  
-intSubtract - subtracts two value -- accepts two arg - first and second val  
-doubleSubtract -- accepts two arg - first and second val  
-longSubtract -- accepts two arg - first and second val  
-divide e divideAndRound - divides two value -- accepts two arg - first and second val  
+* min - return min from the array  -- accepts two arg - first and second val  
+* max - returns max from the array  -- accepts two arg - first and second val   
+* abs - give the absolute value -- accepts only one arg i.e. int val  
+* avg - calculates the avg from the array -- accepts array  
+* intSum - sums the array  -- accepts array  
+* doubleSum - sums the array returns the value in double  -- accepts array  
+* longSum - sums the array returns the value in long -- accepts array  
+* intSubtract - subtracts two value -- accepts two arg - first and second val  
+* doubleSubtract -- accepts two arg - first and second val  
+* longSubtract -- accepts two arg - first and second val  
+* divide e divideAndRound - divides two value -- accepts two arg - first and second val  
