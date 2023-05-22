@@ -1108,12 +1108,12 @@ Output -
 
 ## String
 
-toLower - converts the string into lowercase -- accepts only one argument that is string.
-toUpper - converts the string into uppercase -- accepts only one argument that is string.
-concat - concats strings -- accepts three args that are string
-join - Join the string with the string given in first arg -- accepts three strings as argument where first is the joining string.
-split - split the string into an array based on the given delimiter -- accepts two args : first - delimiter, second - string
-substring - to create a substring -- accepts three args: first - string, second - start index, third - end index
-trim - trims the extra space before and after the string -- accepts one arg that is string
-leftPad e rightPad - adds the characters to the string on start or end to make it to the desired length -- accepts three args: first - input string, 
-                     second - string desired length, third - character that is to be added
+toLower - converts the string into lowercase -- accepts only one argument that is string.  
+toUpper - converts the string into uppercase -- accepts only one argument that is string.  
+concat - concats strings -- accepts three args that are string  
+join - Join the string with the string given in first arg -- accepts three strings as argument where first is the joining string.  
+split - split the string into an array based on the given delimiter -- accepts two args : first - delimiter, second - string  
+substring - to create a substring -- accepts three args: first - string, second - start index, third - end index  
+trim - trims the extra space before and after the string -- accepts one arg that is string  
+leftPad e rightPad - adds the characters to the string on start or end to make it to the desired length -- accepts three args: first - input string,   
+                     second - string desired length, third - character that is to be added   
