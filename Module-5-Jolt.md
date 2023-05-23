@@ -1110,7 +1110,7 @@ Output -
 
 * toLower - converts the string into lowercase -- accepts only one argument that is string.  
 * toUpper - converts the string into uppercase -- accepts only one argument that is string.  
-* concat - concats strings -- accepts three args that are string  
+* concat - concats strings -- can accept multiple args of string   
 * join - Join the string with the string given in first arg -- accepts three strings as argument where first is the joining string.  
 * split - split the string into an array based on the given delimiter -- accepts two args : first - delimiter, second - string  
 * substring - to create a substring -- accepts three args: first - string, second - start index, third - end index  
