@@ -1144,10 +1144,10 @@ size - return the size of string
 * max - returns max from the array  -- accepts two arg - first and second val   
 * abs - give the absolute value -- accepts only one arg i.e. int val  
 * avg - calculates the avg from the array -- accepts array  
-* intSum - sums the array  -- accepts array  
-* doubleSum - sums the array returns the value in double  -- accepts array  
-* longSum - sums the array returns the value in long -- accepts array  
-* intSubtract - subtracts two value -- accepts two arg - first and second val  
-* doubleSubtract -- accepts two arg - first and second val  
-* longSubtract -- accepts two arg - first and second val  
+* intSum - sums the array  -- accepts array and have variable args
+* doubleSum - sums the array returns the value in double  -- accepts array and have variable args
+* longSum - sums the array returns the value in long -- accepts array   and have variable args
+* intSubtract - subtracts two value -- accepts two arg - first and second val   and have variable args
+* doubleSubtract -- accepts two arg - first and second val   and have variable args
+* longSubtract -- accepts two arg - first and second val   and have variable args
 * divide e divideAndRound - divides two value -- accepts two arg - first and second val  
