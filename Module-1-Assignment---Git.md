@@ -559,3 +559,33 @@ A fork is a copy of a repository that you manage. Forks let you make changes to 
   -- push with a source branch and destination branch
 * git push origin : branchname
   -- Deletes a remote branch
+
+# something new
+
+
+***
+
+
+Making changes
+You’ve made a branch on the project, committed some changes to your branch, and you’re ready to merge those changes back into main. Since you branched, another engineer has made changes to the same files. 😱
+
+If you’re using a service like GitHub, your PR will tell you if you have merge conflicts.
+
+
+GitHub merge conflict
+Git will prompt you to resolve those merge conflicts before you shove your changes back into main. This is good since you don’t want to stomp out all the hard work others are doing.
+
+To get started resolving this locally you will usually take one of two paths: merge or rebase.
+
+git merge vs git rebase
+When there are changes on the main branch that you want to incorporate into your branch, you can either merge the changes in or rebase your branch from a different point.
+
+merge takes the changes from one branch and merges them into another branch in one merge commit.
+```
+git merge origin/main your-branch
+```
+rebase adjusts the point at which a branch actually branched off (i.e. moves the branch to a new starting point from the base branch).
+```
+git rebase origin/main your-branch
+```
+Generally, you’ll use rebase when there are changes in an upstream branch (like main) that you want to include in your branch. You’ll use merge when there are changes in a branch that you want to put back into main.
